@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, reactive, nextTick } from 'vue';
+import { computed, reactive } from 'vue';
 import InviteToggle from './components/InviteToggle.vue';
 
-const DEFAULT_URL = "https://discord.com/oauth2/authorize?client_id=558256913926848537&permissions=1497206484470&scope=bot%20applications.commands";
+const DEFAULT_URL = "https://discord.com/oauth2/authorize?client_id=558256913926848537&permissions=9107750112326&scope=bot%20applications.commands";
 
 class Perms {
   id: string;
@@ -86,263 +86,40 @@ const FEATURES_SETS: Feature[] = [
   {
     id: "base",
     title: "Base (Semua hal yang diperlukan agar naoTimes dapat jalan)",
-    permissions: [
-      Permissions.send_messages,
-      Permissions.send_messages_in_threads,
-      Permissions.use_public_threads,
-      Permissions.embed_links,
-      Permissions.attach_files,
-      Permissions.view_channel,
-      Permissions.use_slash_commands,
-    ],
+    permissions: Object.values(Permissions).filter((perm) => perm.strict),
     strict: true,
   },
   {
-    id: "weebs",
-    title: "Anime, Manga, VN, dan VTuber",
-    permissions: [
-      Permissions.add_reactions,
-      Permissions.embed_links,
-      Permissions.read_messages_history,
-      Permissions.manage_messages,
-      Permissions.external_emojis,
-    ],
-  },
-  {
-    id: "imagebooru",
-    title: "ImageBooru (Danbooru, Gelbooru, dsb)",
-    permissions: [
-      Permissions.add_reactions,
-      Permissions.embed_links,
-      Permissions.read_messages_history,
-      Permissions.manage_messages,
-    ]
-  },
-  {
-    id: "nhentai",
-    title: "nHentai [NSFW]",
-    permissions: [
-      Permissions.add_reactions,
-      Permissions.embed_links,
-      Permissions.read_messages_history,
-      Permissions.manage_messages,
-    ]
-  },
-  {
-    id: "msg_react",
-    title: "Reaksi Pesan",
-    permissions: [
-      Permissions.add_reactions,
-      Permissions.embed_links,
-    ]
-  },
-  {
-    id: "rng",
-    title: "RNGJesus (Pilih sesuatu, roll dadu, roll angka, panjang kontol)",
-    permissions: [],
-    strict: true,
-  },
-  {
-    id: "server_info",
-    title: "Server Info",
-    permissions: [Permissions.embed_links, Permissions.external_emojis],
-  },
-  {
-    id: "user_info",
-    title: "User Info",
-    permissions: [Permissions.embed_links],
-  },
-  {
-    id: "fun_question",
-    title: "Tanya Bot (Kerang, 8ball, dsb)",
-    permissions: [Permissions.embed_links],
-  },
-  {
-    id: "kutubuku",
-    title: "Kutubuku (Jisho, KBBI, Sinonim/Antonim, Padanan kata, dan lain-lain)",
-    permissions: [Permissions.embed_links, Permissions.add_reactions, Permissions.read_messages_history, Permissions.manage_messages],
+    id: "showtimes",
+    title: "Showtimes (Buat role garapan otomatis)",
+    permissions: [Permissions.manage_role],
   },
   {
     id: "musik",
     title: "Pemutar Musik",
-    permissions: [
-      Permissions.embed_links,
-      Permissions.connect_voice,
-      Permissions.speak_voice,
-      Permissions.priority_speaker,
-    ]
-  },
-  {
-    id: "modlogs",
-    title: "Tinjauan Moderasi (Logging)",
-    permissions: [
-      Permissions.embed_links,
-      Permissions.read_messages_history,
-      Permissions.view_audit_log,
-      Permissions.external_emojis,
-      Permissions.manage_threads,
-    ]
-  },
-  {
-    id: "mod_automod",
-    title: "Moderasi: Automoderator",
-    permissions: [
-      Permissions.manage_messages,
-      Permissions.read_messages_history,
-    ]
-  },
-  {
-    id: "mod_channel",
-    title: "Moderasi: Channel (Lock/Unlock/Slowmode)",
-    permissions: [
-      Permissions.manage_channels,
-    ]
-  },
-  {
-    id: "mod_member",
-    title: "Moderasi: Member (Mute/Shadowban)",
-    permissions: [
-      Permissions.manage_channels,
-      Permissions.manage_messages,
-      Permissions.manage_role,
-      Permissions.ban_members,
-      Permissions.mute_members,
-      Permissions.moderate_members,
-    ]
-  },
-  {
-    id: "mod_message",
-    title: "Moderasi: Pesan (Nuklir pesan)",
-    permissions: [
-      Permissions.manage_messages,
-      Permissions.read_messages_history,
-    ]
-  },
-  {
-    id: "mod_thread",
-    title: "Moderasi: Thread",
-    permissions: [
-      Permissions.manage_threads,
-      Permissions.send_messages_in_threads,
-      Permissions.use_public_threads,
-      Permissions.use_private_threads,
-    ]
-  },
-  {
-    id: "scrap_anibin",
-    title: "Scraper: Anibin",
-    permissions: [Permissions.embed_links],
-  },
-  {
-    id: "scrap_cuaca",
-    title: "Scraper: Cuaca",
-    permissions: [Permissions.embed_links],
-  },
-  {
-    id: "scrap_kurs",
-    title: "Scraper: Kurs Mata Uang",
-    permissions: [Permissions.embed_links],
-  },
-  {
-    id: "scrap_saus",
-    title: "Scraper: Saus Gambar",
-    permissions: [Permissions.embed_links, Permissions.read_messages_history],
-  },
-  {
-    id: "scrap_steam",
-    title: "Scraper: Steam",
-    permissions: [Permissions.embed_links, Permissions.add_reactions, Permissions.manage_messages, Permissions.read_messages_history],
-  },
-  {
-    id: "showtimes",
-    title: "Showtimes",
-    permissions: [
-      Permissions.embed_links,
-      Permissions.read_messages_history,
-      Permissions.manage_messages,
-      Permissions.manage_role,
-      Permissions.manage_channels,
-      Permissions.manage_guild,
-      Permissions.manage_nickname,
-    ]
+    permissions: [Permissions.connect_voice, Permissions.speak_voice],
   },
   {
     id: "vote_base",
-    title: "Voting System",
-    permissions: [
-      Permissions.embed_links,
-      Permissions.add_reactions,
-      Permissions.read_messages_history,
-      Permissions.manage_messages,
-    ]
+    title: "Voting dan Giveaway",
+    permissions: [Permissions.read_messages_history],
   },
   {
     id: "vote_kick",
-    title: "Vote Kick System",
-    permissions: [
-      Permissions.embed_links,
-      Permissions.add_reactions,
-      Permissions.read_messages_history,
-      Permissions.manage_messages,
-      Permissions.kick_members,
-    ]
+    title: "Vote Kick",
+    permissions: [Permissions.read_messages_history, Permissions.kick_members],
   },
   {
     id: "vote_ban",
-    title: "Vote Ban System",
-    permissions: [
-      Permissions.embed_links,
-      Permissions.add_reactions,
-      Permissions.read_messages_history,
-      Permissions.manage_messages,
-      Permissions.ban_members,
-    ]
-  }
+    title: "Vote Ban",
+    permissions: [Permissions.read_messages_history, Permissions.ban_members],
+  },
+  {
+    id: "emote",
+    title: "Salin Emote (/alat emotesteal)",
+    permissions: [Permissions.create_expressions],
+  },
 ]
-
-type PermissionMember = {
-  [Prop in keyof typeof Permissions]: boolean
-}
-
-interface InviteState extends PermissionMember {
-  app_commands: boolean;
-}
-
-// type for FEATURES_SETS -> Feature -> id
-type FeatureSets =
-  'base' |
-  'weebs' |
-  'imagebooru' |
-  'nhentai' |
-  'msg_react' |
-  'rng' |
-  'server_info' |
-  'user_info' |
-  'fun_question' |
-  'kutubuku' |
-  'musik' |
-  'modlogs' |
-  'mod_automod' |
-  'mod_channel' |
-  'mod_member' |
-  'mod_message' |
-  'mod_thread' |
-  'scrap_anibin' |
-  'scrap_cuaca' |
-  'scrap_kurs' |
-  'scrap_saus' |
-  'scrap_steam' |
-  'showtimes' |
-  'vote_base' |
-  'vote_kick' |
-  'vote_ban';
-
-
-interface KeyToggleProps {
-  data: Perms | Feature;
-  isFeature?: boolean;
-  isOauth?: boolean;
-}
 
 const GeneralPerms = [
   Permissions.administrator,
@@ -399,176 +176,47 @@ const VoicePerms = [
   Permissions.use_external_sounds,
 ];
 
-// @ts-ignore
-const defaultPermissions: PermissionMember = {};
-for (const feature of FEATURES_SETS) {
+const inviteState = reactive({
+  perms: Object.fromEntries(Object.values(Permissions).map((perm) => [perm.id, perm.strict])),
+  features: Object.fromEntries(FEATURES_SETS.map((feature) => [feature.id, true])),
+});
+for (const perm of FEATURES_SETS.flatMap((feature) => feature.permissions)) {
+  inviteState.perms[perm.id] = true;
+}
+
+const toggleFeature = (feature: Feature, value: boolean) => {
+  if (feature.strict || inviteState.perms.administrator) return;
+
+  inviteState.features[feature.id] = value;
+  // Turning a feature off keeps the permissions that another active feature needs
+  const needed = FEATURES_SETS.filter(({ id }) => inviteState.features[id]).flatMap(({ permissions }) => permissions);
   for (const perm of feature.permissions) {
-    defaultPermissions[perm.id] = true;
+    inviteState.perms[perm.id] = needed.includes(perm);
   }
 }
-// @ts-ignore
-const permissionStates: PermissionMember = {};
-for (const perm of Object.values(Permissions)) {
-  permissionStates[perm.id] = perm.strict;
-}
-const extras = {
-  "app_commands": true,
-}
-type FeatureSetsToggle = {
-  [Prop in FeatureSets as `ntfeatures-${Prop}`]: boolean
-}
-// @ts-ignore
-const additionalFeatures: FeatureSetsToggle = {};
-for (const feature of FEATURES_SETS) {
-  additionalFeatures[`ntfeatures-${feature.id}`] = true;
-}
-// const additionalFeatures: FeatureSetsToggle = 
-const mergedStates = {
-  ...permissionStates,
-  ...extras,
-  ...defaultPermissions,
-  ...additionalFeatures,
-}
 
-type MergedState = PermissionMember & { app_commands: boolean } & FeatureSetsToggle
+const togglePerm = (perm: Perms, value: boolean) => {
+  if (perm.strict || (perm.id !== 'administrator' && inviteState.perms.administrator)) return;
 
-const inviteState = reactive<MergedState>(mergedStates)
-
-const toggleFeatures = (key: string, value: boolean) => {
-  if (!key.startsWith('ntfeatures-')) return;
-
-  const data = FEATURES_SETS[key];
-  if (!data) {
-    return;
-  }
-
-  if (data.strict || inviteState.administrator) {
-    return;
-  }
-
-  const allFeatureStates = {} as FeatureSetsToggle;
-  for (const [key, value] of Object.entries(inviteState)) {
-    if (key.startsWith('ntfeatures-')) {
-      inviteState[key] = false;
-    }
-  }
-
-  inviteState[key] = value;
-
-  const retogglePermissions = {} as PermissionMember;
-  for (const feature of FEATURES_SETS) {
-    if (!allFeatureStates[`ntfeatures-${feature.id}`]) {
-      for (const permission of feature.permissions) {
-        retogglePermissions[permission.id] = false;
-      }
-    }
-  }
-  for (const feature of FEATURES_SETS) {
-    if (allFeatureStates[`ntfeatures-${feature.id}`]) {
-      for (const permission of feature.permissions) {
-        retogglePermissions[permission.id] = true;
-      }
-    }
-  }
-
-  inviteState[key] = value;
-}
-
-const togglePerms = (key: string, value: boolean) => {
-  const data = Permissions[key];
-  if (!data) {
-    return;
-  }
-
-  if (data.strict || (data.id !== 'administrator' && inviteState.administrator)) {
-    return;
-  }
-
-  inviteState[key] = value;
-
-  // on next tick
-  nextTick(() => {
-    // toggle everything elses
-    const toggleAllThis = {};
+  inviteState.perms[perm.id] = value;
+  if (!value) {
     for (const feature of FEATURES_SETS) {
-      let toggleOff = false;
-      for (const permission of feature.permissions) {
-        if (!inviteState[permission.id]) {
-          toggleOff = true;
-        }
-      }
-      if (toggleOff) {
-        toggleAllThis[`ntfeatures-${feature.id}`] = false;
-      } else {
-        toggleAllThis[`ntfeatures-${feature.id}`] = true;
-      }
-
-      if (key === 'administrator') {
-        if (value) {
-          for (const key of Object.keys(inviteState)) {
-            if (key.startsWith("ntfeatures-")) {
-              toggleAllThis[key] = true;
-            }
-          }
-        }
-      }
-
-      const allFeatureStates = {} as FeatureSetsToggle;
-      for (const [key, valueShadow] of Object.entries(inviteState)) {
-        if (key.startsWith('ntfeatures-')) {
-          allFeatureStates[key] = valueShadow;
-        }
-      }
-      for (const [key, valueShadow] of Object.entries(toggleAllThis)) {
-        if (key.startsWith("ntfeatures-")) {
-          allFeatureStates[key] = valueShadow;
-        }
-      }
-
-      const retogglePermissions = {};
-      for (const feature of FEATURES_SETS) {
-        if (!allFeatureStates[`ntfeatures-${feature.id}`]) {
-          for (const permission of feature.permissions) {
-            retogglePermissions[permission.id] = false;
-          }
-        }
-      }
-      for (const feature of FEATURES_SETS) {
-        if (allFeatureStates[`ntfeatures-${feature.id}`]) {
-          for (const permission of feature.permissions) {
-            retogglePermissions[permission.id] = true;
-          }
-        }
-      }
-
-      for (const [key, value] of Object.entries(toggleAllThis)) {
-        inviteState[key] = value;
-      }
-      for (const [key, value] of Object.entries(retogglePermissions)) {
-        inviteState[key] = value;
-      }
+      if (feature.permissions.includes(perm)) inviteState.features[feature.id] = false;
     }
-  })
+  }
 }
 
 const inviteLink = computed(() => {
-  let perms = 0;
-  for (const [key, value] of Object.entries(inviteState)) {
-    if (key.startsWith("ntfeatures-") || key === 'app_commands') {
-      continue;
-    }
-    if (value) {
-      perms += Permissions[key].value;
-    }
-  }
+  let perms = Object.values(Permissions)
+    .filter((perm) => inviteState.perms[perm.id])
+    .reduce((total, perm) => total + perm.value, 0);
 
   const clientId = "558256913926848537";
-  const scopes = `bot${inviteState.app_commands ? "+applications.commands" : ""}`;
-  if (inviteState.administrator) {
+  if (inviteState.perms.administrator) {
     perms = Permissions.administrator.value;
   }
 
-  return `https://discord.com/api/oauth2/authorize?client_id=${clientId}&permissions=${perms}&integration_type=0&scope=${scopes}`;
+  return `https://discord.com/api/oauth2/authorize?client_id=${clientId}&permissions=${perms}&integration_type=0&scope=bot+applications.commands`;
 })
 </script>
 
@@ -577,7 +225,7 @@ const inviteLink = computed(() => {
       <div class="flex-invite">
         <div class="flex-invite-content">
           <h2 class="head-text">Fitur yang diinginkan</h2>
-          <InviteToggle v-for="feature in FEATURES_SETS" :pid="feature.id" :invite="inviteState[`ntfeatures-${feature.id}`]" @feature="toggleFeatures" :globalToggle="inviteState.administrator" :strict="feature.strict">
+          <InviteToggle v-for="feature in FEATURES_SETS" :pid="feature.id" :invite="inviteState.features[feature.id]" @toggle="(value) => toggleFeature(feature, value)" :globalToggle="inviteState.perms.administrator" :strict="feature.strict">
             {{ feature.title }}
           </InviteToggle>
         </div>
@@ -585,19 +233,19 @@ const inviteLink = computed(() => {
           <div class="flex-invite gap-invite" :style='{ margin: "0rem" }'>
             <div class="flex-invite-content">
               <h2 class="head-text">General Permissions</h2>
-              <InviteToggle v-for="perm in GeneralPerms" :pid="perm.id" :invite="inviteState[perm.id]" @perms="togglePerms" :strict="perm.strict" :oauth="perm.oauth" :globalToggle="inviteState.administrator">
+              <InviteToggle v-for="perm in GeneralPerms" :pid="perm.id" :invite="inviteState.perms[perm.id]" @toggle="(value) => togglePerm(perm, value)" :strict="perm.strict" :oauth="perm.oauth" :globalToggle="inviteState.perms.administrator">
                 {{ perm.name }}
               </InviteToggle>
             </div>
             <div class="flex-invite-content">
               <h2 class="head-text">Text Permissions</h2>
-              <InviteToggle v-for="perm in TextPerms" :pid="perm.id" :invite="inviteState[perm.id]" @perms="togglePerms" :strict="perm.strict" :oauth="perm.oauth" :globalToggle="inviteState.administrator">
+              <InviteToggle v-for="perm in TextPerms" :pid="perm.id" :invite="inviteState.perms[perm.id]" @toggle="(value) => togglePerm(perm, value)" :strict="perm.strict" :oauth="perm.oauth" :globalToggle="inviteState.perms.administrator">
                 {{ perm.name }}
               </InviteToggle>
             </div>
             <div class="flex-invite-content">
               <h2 class="head-text">Voice Permissions</h2>
-              <InviteToggle v-for="perm in VoicePerms" :pid="perm.id" :invite="inviteState[perm.id]" @perms="togglePerms" :strict="perm.strict" :oauth="perm.oauth" :globalToggle="inviteState.administrator">
+              <InviteToggle v-for="perm in VoicePerms" :pid="perm.id" :invite="inviteState.perms[perm.id]" @toggle="(value) => togglePerm(perm, value)" :strict="perm.strict" :oauth="perm.oauth" :globalToggle="inviteState.perms.administrator">
                 {{ perm.name }}
               </InviteToggle>
             </div>
@@ -609,13 +257,6 @@ const inviteLink = computed(() => {
           <div class="flex-invite into-columnist">
             <p>Jika anda tidak bisa menggunakan sistem invite, Silakan gunakan <a :href="DEFAULT_URL">link berikut</a></p>
           </div>
-        </div>
-      </div>
-      <div class="flex-invite" :style="{flexDirection: 'column'}">
-        <div class="app-toggle-flex">
-          <InviteToggle pid="app_commands" :invite="inviteState.app_commands" @perms="togglePerms">
-            Application Commands (Slash Command, etc)
-          </InviteToggle>
         </div>
       </div>
       <div class="flex-invite">
@@ -649,12 +290,6 @@ const inviteLink = computed(() => {
   text-align: center;
   margin: 0rem;
   padding-top: 0.5rem;
-}
-
-.app-toggle-flex {
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .invite-button {
