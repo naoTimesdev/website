@@ -19,7 +19,11 @@ const { page } = useData()
 <style scoped>
 .migration-notice {
   max-width: 1152px;
-  margin: 0 auto 24px;
+  margin: 16px auto 24px;
+}
+
+.custom-block.migration-notice {
+  padding: 16px;
 }
 
 .migration-notice p {

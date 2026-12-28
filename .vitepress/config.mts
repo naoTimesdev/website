@@ -104,7 +104,8 @@ export default defineConfig({
   },
 
   head: [
-    ['link', { rel: 'icon', type: 'image/png', href: '/assets/img/nt32.png' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/assets/img/favicon-32.png' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/assets/img/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#fd8455' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'en' }],
@@ -117,7 +118,7 @@ export default defineConfig({
 
   themeConfig: {
     logo: {
-      src: '/assets/img/nt256.png',
+      src: '/assets/img/favicon.svg',
       width: 24,
       height: 24,
     },
