@@ -118,9 +118,8 @@ export default defineConfig({
 
   themeConfig: {
     logo: {
-      src: '/assets/img/favicon.svg',
-      width: 24,
-      height: 24,
+      light: '/assets/img/logo.svg',
+      dark: '/assets/img/logo-dark.svg',
     },
 
     // https://vitepress.dev/reference/default-theme-config

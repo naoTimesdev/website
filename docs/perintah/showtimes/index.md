@@ -2,6 +2,8 @@
 title: Introduksi
 ---
 
+<showtimes-banner />
+
 # {{ $frontmatter.title }}
 
 Showtimes adalah sistem untuk melacak garapan Fansub anda. Staf menandakan progresnya, dan pengunjung bisa melihat sendiri sejauh mana garapannya. Modul inilah yang membuat naoTimes lahir ke dunia bot Discord.
