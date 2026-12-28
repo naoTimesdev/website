@@ -1,41 +1,49 @@
 <script setup lang="ts">
-import { useId } from 'vue'
+import { computed, onMounted, onUnmounted, ref, useId } from 'vue'
 
 /** With `broken`, both hands spin the way they do while the web UI loads or cannot reach the API */
-defineProps<{ broken?: boolean }>()
+const { broken } = defineProps<{ broken?: boolean }>()
 
-const pending = useId()
+const PETAL = { cy: -158, rx: 34, ry: 60 }
 
-// Seven episodes are done, one is pending, and four are left
-const petal = (n: number) => (n <= 7 ? 'var(--done)' : n === 8 ? `url(#${pending})` : 'var(--todo)')
+const clip = useId()
+// Eight o'clock, as in the logo. They only count up, a hand must not turn back
+const tick = ref(8 * 12)
+const hour = computed(() => Math.floor(tick.value / 12))
+const pending = computed(() => hour.value % 12 || 12)
+
+let timer: ReturnType<typeof setInterval> | undefined
+
+onMounted(() => {
+  if (broken) {
+    return
+  }
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  timer = setInterval(() => {
+    if (!document.hidden && !reduced.matches) {
+      tick.value++
+    }
+  }, 1000)
+})
+onUnmounted(() => clearInterval(timer))
 </script>
 
 <template>
-  <svg class="clock" :class="{ broken }" viewBox="30 30 452 452" aria-hidden="true">
-    <pattern
-      :id="pending"
-      width="42"
-      height="42"
-      patternUnits="userSpaceOnUse"
-      patternTransform="rotate(-26)"
-    >
-      <path d="M0 0h42v42H0z" style="fill: var(--shade)" />
-      <path d="M0 0h42v21H0z" style="fill: var(--pending)" />
-    </pattern>
-    <ellipse
-      v-for="n in 12"
-      :key="n"
-      cx="256"
-      cy="98"
-      rx="34"
-      ry="60"
-      :style="{ fill: petal(n) }"
-      :transform="`rotate(${n * 30 - 15} 256 256)`"
-    />
-    <g class="hands" stroke-width="34" stroke-linecap="round">
-      <path class="hour" d="M256 256v-46" />
-      <path class="minute" d="M256 256v-64" />
+  <!-- `LogoClock.vue` of the web UI: the short hand goes to the next petal after each turn of the long one -->
+  <svg class="clock" :class="{ broken }" viewBox="-226 -226 452 452" aria-hidden="true">
+    <clipPath :id="clip"><ellipse v-bind="PETAL" /></clipPath>
+    <g v-for="n in 12" :key="n" :transform="`rotate(${n * 30 - 15})`">
+      <ellipse v-bind="PETAL" class="todo" />
+      <g :clip-path="`url(#${clip})`" class="fade" :class="{ hidden: n !== pending }">
+        <path d="M-34-218h68v120h-68z" class="shade" />
+        <path d="M-52-158 52-210M-52-116 52-168M-52-74 52-126" class="stripes" />
+      </g>
+      <ellipse v-bind="PETAL" class="done fade" :class="{ hidden: n >= pending }" />
     </g>
+    <path d="M0 0V-46" class="hand short" :style="{ transform: `rotate(${hour * 30 - 15}deg)` }" />
+    <path d="M0 0V-64" class="hand long" :style="{ transform: `rotate(${tick * 30 - 15}deg)` }" />
   </svg>
 </template>
 
@@ -57,50 +65,77 @@ const petal = (n: number) => (n <= 7 ? 'var(--done)' : n === 8 ? `url(#${pending
   --hands: #fbdbcb;
 }
 
-.hands {
+.todo {
+  fill: var(--todo);
+}
+
+.done {
+  fill: var(--done);
+}
+
+.shade {
+  fill: var(--shade);
+}
+
+.stripes {
+  stroke: var(--pending);
+  stroke-width: 21;
+}
+
+.fade {
+  transition: opacity 0.3s;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+/* A little too far and back, like the hand of a real clock */
+.hand {
   stroke: var(--hands);
+  stroke-width: 34;
+  stroke-linecap: round;
+  transition: transform 0.25s cubic-bezier(0.4, 2.2, 0.6, 1);
 }
 
-/* Every step ends at a petal */
-.hour,
-.minute {
-  transform-origin: 256px 256px;
-  animation: turn 12s steps(12) infinite;
+/* Each hand its own way */
+@media (prefers-reduced-motion: no-preference) {
+  .broken .short {
+    animation: mad-short 2.3s ease-in-out infinite;
+  }
+
+  .broken .long {
+    animation: mad-long 1.7s ease-in-out infinite;
+  }
 }
 
-.hour {
-  --from: 225deg;
-  animation-duration: 144s;
-}
-
-.minute {
-  --from: 345deg;
-}
-
-.broken .hour {
-  animation: turn 2.3s ease-in-out infinite reverse;
-}
-
-.broken .minute {
-  animation: turn 1.7s ease-in-out infinite;
-}
-
-@keyframes turn {
+@keyframes mad-long {
   from {
-    transform: rotate(var(--from));
+    transform: rotate(-15deg);
+  }
+  40% {
+    transform: rotate(585deg);
+  }
+  55% {
+    transform: rotate(625deg);
   }
   to {
-    transform: rotate(calc(var(--from) + 360deg));
+    transform: rotate(1065deg);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hour,
-  .minute,
-  .broken .hour,
-  .broken .minute {
-    transform: rotate(var(--from));
-    animation: none;
+@keyframes mad-short {
+  from {
+    transform: rotate(225deg);
+  }
+  30% {
+    transform: rotate(-75deg);
+  }
+  45% {
+    transform: rotate(-105deg);
+  }
+  to {
+    transform: rotate(-495deg);
   }
 }
 </style>

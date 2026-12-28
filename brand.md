@@ -85,7 +85,7 @@ Sebuah jam dengan dua belas kelopak, satu untuk setiap episode dalam satu musim.
 
 ### Saat bergerak
 
-Jarum panjangnya melompat dari satu kelopak ke kelopak berikutnya. Saat WebUI sedang dimuat atau tidak bisa terhubung ke API, jamnya rusak dan kedua jarumnya berputar berlawanan arah. Jarumnya diam untuk orang yang mematikan animasi.
+Jarum panjangnya melompat dari satu kelopak ke kelopak berikutnya. Setelah satu putaran, kelopak yang bergaris selesai dan jarum pendeknya pindah ke kelopak berikutnya. Saat WebUI sedang dimuat atau tidak bisa terhubung ke API, jamnya rusak dan kedua jarumnya berputar berlawanan arah. Jarumnya diam untuk orang yang mematikan animasi.
 
 <div class="clocks">
   <figure><LogoClock /><figcaption>Biasa</figcaption></figure>
