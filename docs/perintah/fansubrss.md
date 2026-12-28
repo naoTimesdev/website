@@ -21,7 +21,7 @@ Opsi `[feed]` bisa dikosongkan jika anda hanya punya satu RSS.
 | Perintah | Penjelasan |
 | --- | --- |
 | `/fansubrss aktifkan url [kanal]` | Aktifkan FansubRSS. Tanpa `kanal`, kanal saat ini yang dipakai |
-| `/fansubrss tambah url [kanal]` | Tambah RSS lain (Premium untuk lebih dari satu) |
+| `/fansubrss tambah url [kanal]` | Tambah RSS lain (Premium untuk lebih dari dua) |
 | `/fansubrss atur [feed] [url] [kanal]` | Ubah URL atau kanal sebuah RSS |
 | `/fansubrss pesan [feed]` | Atur pesan teks untuk setiap rilisan |
 | `/fansubrss embed bagian [nilai] [feed]` | Atur embed untuk setiap rilisan |
@@ -49,7 +49,7 @@ Untuk embed, pilih `bagian` yang ingin diubah lalu isi `nilai`. Kosongkan `nilai
 
 | | Normal | Premium |
 | --- | --- | --- |
-| Jumlah RSS | 1 | 3 |
+| Jumlah RSS | 2 | 5 |
 | Interval | 5 menit | 2 menit |
 | Bantuan | [Server bantuan](https://discord.gg/7KyYecn) | [`#bantuan-premium`](https://discord.gg/ufdF8M5JxP) |
 
