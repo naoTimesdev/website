@@ -12,17 +12,17 @@ Perintah ini hanya untuk Admin. Server yang diajak harus terdaftar di Showtimes.
 | --- | --- |
 | `/kolaborasi dengan server judul` | Ajak server lain untuk sebuah garapan |
 | `/kolaborasi konfirmasi kode` | Terima atau tolak ajakan dari server lain |
-| `/kolaborasi batalkan server kode` | Batalkan ajakan yang belum diterima |
+| `/kolaborasi batalkan kode` | Batalkan ajakan yang belum diterima |
 | `/kolaborasi putus judul` | Keluar dari kolaborasi |
 
 ## Cara berkolaborasi
 
 1. Jalankan `/kolaborasi dengan`, lalu pilih `server` dari daftar atau isi dengan ID servernya.
-2. Berikan kode yang muncul ke Admin server tersebut.
-3. Admin server tersebut menjalankan `/kolaborasi konfirmasi` dengan kode itu.
+2. Admin server tersebut menjalankan `/kolaborasi konfirmasi`, lalu memilih ajakannya dari daftar di opsi `kode`.
+3. Bot menampilkan ajakannya untuk diterima atau ditolak.
+
+Tidak ada kode yang perlu dikirim. Ajakannya juga bisa diterima lewat [naoTimes WebUI](/docs/integrasi/naotimesui#kolaborasi).
+
+Jika server tersebut sudah punya garapan anime yang sama, keduanya digabung.
 
 Jika salah satu server keluar dengan `/kolaborasi putus`, server lainnya tetap tersinkronisasi.
-
-## Tanpa kode <Badge type="tip" text="Januari 2027" />
-
-Setelah migrasi, anda tidak perlu lagi mengirim kode. Ajakan yang masuk dan keluar bisa langsung dipilih dari daftar di opsi `kode`, dan `/kolaborasi batalkan` tidak lagi meminta `server`.

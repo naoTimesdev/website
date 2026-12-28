@@ -34,7 +34,7 @@ Garapan anda juga bisa punya [posisi kustom](/docs/perintah/showtimes/admin#posi
 
 Perintah ini hanya bisa dipakai oleh Admin dan QC garapan tersebut.
 
-> `/rilis judul [mode] [jumlah]`
+> `/rilis judul [mode] [jumlah] [tautan]`
 
 > `/batalrilis judul [mode] [jumlah]`
 
@@ -50,6 +50,8 @@ Perintah ini hanya bisa dipakai oleh Admin dan QC garapan tersebut.
 Hitungannya dimulai dari episode yang sedang digarap. Jika anda sedang menggarap episode 4 dan ingin merilis sampai episode 7, tulis `jumlah:4` (episode 4, 5, 6, dan 7).
 :::
 
-### Tautan rilisan <Badge type="tip" text="Januari 2027" />
+### Tautan rilisan
 
-Setelah migrasi, `/rilis` punya opsi `tautan` untuk menyertakan tautan rilisannya.
+Isi opsi `tautan` di `/rilis` untuk menyertakan tautan rilisannya.
+
+**Contoh**: `/rilis judul:kyuuketsuki tautan:https://fansub.anda/kyuuketsuki-04`

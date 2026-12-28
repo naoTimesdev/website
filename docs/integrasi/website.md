@@ -25,10 +25,10 @@ Untuk Bahasa ada support untuk:
 - Jawa (Kode: `jv`)
 - Sunda (Kode: `su`)
 - Jepang (Kode: `ja`)
-- Melayu (Kode: `ms`, atau `ms-Arab` untuk Jawi) <Badge type="tip" text="Januari 2027" />
+- Melayu (Kode: `ms`, atau `ms-Arab` untuk Jawi)
 
 :::warning
-Kode `jp` untuk Bahasa Jepang tidak berlaku lagi mulai Januari 2027, gunakan `ja`.
+Kode `jp` untuk Bahasa Jepang tidak berlaku lagi, gunakan `ja`.
 :::
 
 Untuk aksen warna tersedia:

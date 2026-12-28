@@ -122,9 +122,8 @@ Di laman ini, saya akan menulis semua perubahan pada Bot naoTimes
 - Menghapus moderasi, automod, pencatatan server, nHentai, VTuber, Anibin, dan Reaksi Kustom.
 
 ### Januari 2027
-**Akan datang**
-
 - Showtimes pindah ke infrastruktur baru, [baca selengkapnya](/blog/2026-12-28-migrasi).
 - [`/daftar`](/docs/perintah/showtimes/admin#mendaftarkan-server) menggantikan `/showui`.
+- [naoTimes WebUI](/docs/integrasi/naotimesui) baru.
 - [Kolaborasi](/docs/perintah/showtimes/kolaborasi) tanpa mengirim kode.
 - Tautan rilisan di `/rilis`.

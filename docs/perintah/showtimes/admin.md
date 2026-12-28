@@ -8,17 +8,13 @@ Perintah di halaman ini hanya untuk Admin Showtimes di server anda. Daftar Admin
 
 ## Mendaftarkan server
 
-Daftarkan server anda lewat [naoTimes WebUI](https://panel.naoti.me/).
-
-### `/daftar` <Badge type="tip" text="Januari 2027" />
-
-Setelah migrasi, pemilik server bisa mendaftar langsung dari Discord:
+Server bisa didaftarkan oleh pemiliknya, langsung dari Discord atau lewat [naoTimes WebUI](/docs/integrasi/naotimesui#mulai-memakai).
 
 > `/daftar [kanal]`
 
 `kanal` adalah kanal untuk mengumumkan progres garapan. Jalankan lagi perintahnya untuk mengganti kanal tersebut.
 
-Jika anda sudah membuat server di WebUI, hubungkan Discord anda dari sana dan jangan pakai `/daftar`.
+Jika anda sudah membuat server di WebUI tanpa Discord, hubungkan Discord anda dari sana dan jangan pakai `/daftar`.
 
 ## Menambah garapan
 
