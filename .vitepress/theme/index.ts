@@ -4,6 +4,7 @@ import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import Invite from './Invite.vue';
 import FSDBLanding from './FSDBLanding.vue';
+import MigrationNotice from './components/MigrationNotice.vue';
 import './style.css'
 import './custom.css'
 
@@ -12,6 +13,8 @@ export default {
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
       // https://vitepress.dev/guide/extending-default-theme#layout-slots
+      'home-hero-before': () => h(MigrationNotice),
+      'doc-before': () => h(MigrationNotice),
     })
   },
   enhanceApp({ app, router, siteData }) {

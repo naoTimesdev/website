@@ -246,7 +246,7 @@ export default defineConfig({
 
     footer: {
       message: 'Dibuat dengan ❤️ oleh tim naoTimes',
-      copyright: 'Copyright © 2021-present naoTimes Dev',
+      copyright: 'Kopikanan © 2021-present tim naoTimes',
     }
   },
 
