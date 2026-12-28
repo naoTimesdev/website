@@ -74,7 +74,7 @@ Logo, ikon, warna, dan huruf yang dipakai naoTimes. Semua gambarnya bisa diunduh
 | Nama | Untuk | Jangan ditulis |
 | --- | --- | --- |
 | **naoTimes** | Semuanya, termasuk Bot | NaoTimes, Naotimes, Nao Times |
-| **naoTimes**, **naoTimesUI**, **naoTimes WebUI**, atau **ShowtimesUI** | WebUI di [panel.naoti.me](https://panel.naoti.me/) | NaoTimesUI, Naotimes UI, Showtimes UI |
+| **naoTimesUI**, **naoTimes WebUI**, atau **ShowtimesUI** | WebUI di [panel.naoti.me](https://panel.naoti.me/) | NaoTimesUI, Naotimes UI, Showtimes UI |
 | **Showtimes** | Fitur untuk melacak garapan, dan API-nya | ShowTimes, Show Times |
 
 ## Logo
@@ -174,7 +174,9 @@ Setiap posisi staf punya warna tetap di WebUI.
 
 Kepingan posisi yang miring dan memudar ke tengah dipakai sebagai latar, dengan logo di depannya.
 
-<showtimes-banner />
+<logo-banner>Showtimes</logo-banner>
+
+<logo-banner webui>nao<b>Times</b></logo-banner>
 
 <div class="examples">
   <figure>

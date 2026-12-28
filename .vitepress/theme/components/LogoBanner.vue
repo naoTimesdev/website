@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import LogoClock from './LogoClock.vue'
 
+/** With `webui`, it has the colors and the font of the web UI */
+defineProps<{ webui?: boolean }>()
+
 const ROLES = [
   ['TL', '#ef4444'],
   ['TLC', '#eab308'],
@@ -19,7 +22,7 @@ const isDone = (row: number, column: number) => (row * 5 + column * 3) % 11 < 6
 </script>
 
 <template>
-  <div class="banner">
+  <div class="banner" :class="{ webui }">
     <div class="chips" aria-hidden="true">
       <div v-for="row in ROWS" :key="row" class="row">
         <span
@@ -34,12 +37,19 @@ const isDone = (row: number, column: number) => (row * 5 + column * 3) % 11 < 6
     </div>
     <div class="content">
       <LogoClock />
-      <span>Showtimes</span>
+      <span><slot /></span>
     </div>
   </div>
 </template>
 
 <style scoped>
+@font-face {
+  font-family: 'Banner Xenon';
+  src: url('/assets/brand/monaspace-xenon.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 .banner {
   --ground: #fdeee6;
   --text: #46302c;
@@ -61,6 +71,23 @@ const isDone = (row: number, column: number) => (row * 5 + column * 3) % 11 < 6
   --chip-text: #fff;
   --chip-done: #7d675f;
   --chip-done-border: #56443d;
+}
+
+.banner.webui {
+  --ground: #fafafb;
+  --text: #09090b;
+  --chip-done: #a1a1aa;
+  --chip-done-border: #e4e4e7;
+  --chip-font: 'Banner Xenon', var(--vp-font-family-mono);
+  border: 1px solid #e4e4e7;
+}
+
+.dark .banner.webui {
+  --ground: #121214;
+  --text: #fafafa;
+  --chip-done: #5f5f69;
+  --chip-done-border: #29292e;
+  border-color: #29292e;
 }
 
 .chips {
@@ -86,7 +113,7 @@ const isDone = (row: number, column: number) => (row * 5 + column * 3) % 11 < 6
   border-radius: 6px;
   background: color-mix(in srgb, var(--role) 30%, var(--ground));
   color: color-mix(in srgb, var(--role) 55%, var(--chip-text));
-  font-family: var(--vp-font-family-mono);
+  font-family: var(--chip-font, var(--vp-font-family-mono));
   font-size: 13px;
   font-weight: 600;
   line-height: 20px;
@@ -114,6 +141,12 @@ const isDone = (row: number, column: number) => (row * 5 + column * 3) % 11 < 6
   font-size: 44px;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+/* "nao" is thin, and "Times" is bold */
+.webui .content {
+  font-family: 'Banner Xenon', var(--vp-font-family-mono);
+  font-weight: 400;
 }
 
 .content svg {

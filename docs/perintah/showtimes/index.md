@@ -2,7 +2,7 @@
 title: Introduksi
 ---
 
-<showtimes-banner />
+<logo-banner>Showtimes</logo-banner>
 
 # {{ $frontmatter.title }}
 
