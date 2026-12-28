@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" fill="#30241F"/>
+  <!-- The logo for 48 pixels and less, where twelve petals run together -->
+  <g fill="#C8EA76">
+    <ellipse cx="256" cy="92" rx="50" ry="74" transform="rotate(22.5 256 256)"/>
+    <ellipse cx="256" cy="92" rx="50" ry="74" transform="rotate(67.5 256 256)"/>
+    <ellipse cx="256" cy="92" rx="50" ry="74" transform="rotate(112.5 256 256)"/>
+    <ellipse cx="256" cy="92" rx="50" ry="74" transform="rotate(157.5 256 256)"/>
+    <ellipse cx="256" cy="92" rx="50" ry="74" transform="rotate(202.5 256 256)"/>
+  </g>
+  <ellipse cx="256" cy="92" rx="50" ry="74" transform="rotate(247.5 256 256)" fill="#F46FA9"/>
+  <g fill="#6B544E">
+    <ellipse cx="256" cy="92" rx="50" ry="74" transform="rotate(292.5 256 256)"/>
+    <ellipse cx="256" cy="92" rx="50" ry="74" transform="rotate(337.5 256 256)"/>
+  </g>
+  <g transform="translate(256 256) scale(0.92)" fill="none" stroke="#FBDBCB" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 -56 h-4 q-22 0 -22 22 v12 q0 22 -20 22 q20 0 20 22 v12 q0 22 22 22 h4"/><path d="M-22 -56 h-4 q-22 0 -22 22 v12 q0 22 -20 22 q20 0 20 22 v12 q0 22 22 22 h4" transform="scale(-1 1)"/></g>
+</svg>

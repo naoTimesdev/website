@@ -147,6 +147,10 @@ export default defineConfig({
             link: '/kontak',
           },
           {
+            text: 'Brand',
+            link: '/brand',
+          },
+          {
             text: 'Donasi',
             link: '/donasi',
             noIcon: true,

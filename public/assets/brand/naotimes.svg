@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 36 440 440">
+  <!-- Twelve episodes: done, the one that is pending, and the rest -->
+  <g fill="#B24B6B">
+    <ellipse cx="256" cy="98" rx="34" ry="60" transform="rotate(15 256 256)"/>
+    <ellipse cx="256" cy="98" rx="34" ry="60" transform="rotate(45 256 256)"/>
+    <ellipse cx="256" cy="98" rx="34" ry="60" transform="rotate(75 256 256)"/>
+    <ellipse cx="256" cy="98" rx="34" ry="60" transform="rotate(105 256 256)"/>
+    <ellipse cx="256" cy="98" rx="34" ry="60" transform="rotate(135 256 256)"/>
+    <ellipse cx="256" cy="98" rx="34" ry="60" transform="rotate(165 256 256)"/>
+    <ellipse cx="256" cy="98" rx="34" ry="60" transform="rotate(195 256 256)"/>
+  </g>
+  <g fill="#EBC3C4">
+    <ellipse cx="256" cy="98" rx="34" ry="60" transform="rotate(255 256 256)"/>
+    <ellipse cx="256" cy="98" rx="34" ry="60" transform="rotate(285 256 256)"/>
+    <ellipse cx="256" cy="98" rx="34" ry="60" transform="rotate(315 256 256)"/>
+    <ellipse cx="256" cy="98" rx="34" ry="60" transform="rotate(345 256 256)"/>
+  </g>
+  <clipPath id="pending"><ellipse cx="256" cy="98" rx="34" ry="60"/></clipPath>
+  <g clip-path="url(#pending)" transform="rotate(225 256 256)">
+    <path d="M222 38h68v120h-68z" fill="#D5E3AE"/>
+    <path d="M204 98 L308 46 M204 140 L308 88 M204 182 L308 130" stroke="#7FA32B" stroke-width="21"/>
+  </g>
+  <path d="M239.4 194.2 256 256l-32.5 32.5" fill="none" stroke="#46302C" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

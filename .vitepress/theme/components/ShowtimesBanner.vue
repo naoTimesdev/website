@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import LogoClock from './LogoClock.vue'
+
 const ROLES = [
   ['TL', '#ef4444'],
   ['TLC', '#eab308'],
@@ -14,9 +16,6 @@ const COLUMNS = 21
 // Every row starts with another role
 const chip = (row: number, column: number) => ROLES[(row * 3 + column) % ROLES.length]
 const isDone = (row: number, column: number) => (row * 5 + column * 3) % 11 < 6
-
-// The logo: seven episodes are done, one is pending, and four are left
-const petal = (n: number) => (n <= 7 ? 'var(--done)' : n === 8 ? 'url(#banner-pending)' : 'var(--todo)')
 </script>
 
 <template>
@@ -34,50 +33,19 @@ const petal = (n: number) => (n <= 7 ? 'var(--done)' : n === 8 ? 'url(#banner-pe
       </div>
     </div>
     <div class="content">
-      <svg viewBox="30 30 452 452" aria-hidden="true">
-        <pattern
-          id="banner-pending"
-          width="42"
-          height="42"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(-26)"
-        >
-          <path d="M0 0h42v42H0z" style="fill: var(--shade)" />
-          <path d="M0 0h42v21H0z" style="fill: var(--pending)" />
-        </pattern>
-        <ellipse
-          v-for="n in 12"
-          :key="n"
-          cx="256"
-          cy="98"
-          rx="34"
-          ry="60"
-          :style="{ fill: petal(n) }"
-          :transform="`rotate(${n * 30 - 15} 256 256)`"
-        />
-        <g class="hands" stroke-width="34" stroke-linecap="round">
-          <path class="hour" d="M256 256v-46" />
-          <path class="minute" d="M256 256v-64" />
-        </g>
-      </svg>
+      <LogoClock />
       <span>Showtimes</span>
     </div>
   </div>
 </template>
 
 <style scoped>
-/* The same colors as the logo of the web UI */
 .banner {
   --ground: #fdeee6;
   --text: #46302c;
   --chip-text: #000;
   --chip-done: #a98d83;
   --chip-done-border: #e6cfc4;
-  --done: #b24b6b;
-  --pending: #7fa32b;
-  --shade: #d5e3ae;
-  --todo: #ebc3c4;
-  --hands: #46302c;
   position: relative;
   height: 200px;
   margin-bottom: 32px;
@@ -93,11 +61,6 @@ const petal = (n: number) => (n <= 7 ? 'var(--done)' : n === 8 ? 'url(#banner-pe
   --chip-text: #fff;
   --chip-done: #7d675f;
   --chip-done-border: #56443d;
-  --done: #f46fa9;
-  --pending: #c8ea76;
-  --shade: #66733f;
-  --todo: #6b544e;
-  --hands: #fbdbcb;
 }
 
 .chips {
@@ -158,35 +121,6 @@ const petal = (n: number) => (n <= 7 ? 'var(--done)' : n === 8 ? 'url(#banner-pe
   height: 116px;
 }
 
-.hands {
-  stroke: var(--hands);
-}
-
-/* Every step ends at a petal */
-.hour,
-.minute {
-  transform-origin: 256px 256px;
-  animation: turn 12s steps(12) infinite;
-}
-
-.hour {
-  --from: 225deg;
-  animation-duration: 144s;
-}
-
-.minute {
-  --from: 345deg;
-}
-
-@keyframes turn {
-  from {
-    transform: rotate(var(--from));
-  }
-  to {
-    transform: rotate(calc(var(--from) + 360deg));
-  }
-}
-
 @media (max-width: 480px) {
   .banner {
     height: 150px;
@@ -200,14 +134,6 @@ const petal = (n: number) => (n <= 7 ? 'var(--done)' : n === 8 ? 'url(#banner-pe
   .content svg {
     width: 84px;
     height: 84px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hour,
-  .minute {
-    transform: rotate(var(--from));
-    animation: none;
   }
 }
 </style>
