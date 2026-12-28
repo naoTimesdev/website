@@ -24,7 +24,12 @@ Untuk Bahasa ada support untuk:
 - Indonesia (Kode: `id`) [default]
 - Jawa (Kode: `jv`)
 - Sunda (Kode: `su`)
-- Jepang (Kode: `jp` atau `ja`)
+- Jepang (Kode: `ja`)
+- Melayu (Kode: `ms`, atau `ms-Arab` untuk Jawi) <Badge type="tip" text="Januari 2027" />
+
+:::warning
+Kode `jp` untuk Bahasa Jepang tidak berlaku lagi mulai Januari 2027, gunakan `ja`.
+:::
 
 Untuk aksen warna tersedia:
 - `red`
@@ -47,10 +52,10 @@ Ini akan berguna jika situ punya website yang dapat mengubah dari light mode ke 
 
 > Format pesan yang harus anda kirim seperti ini:
 ```json
-{"event": "EVENT_NAME", "target": "TARGET_DATA"}
+{"action": "ACTION_NAME", "target": "TARGET_DATA"}
 ```
 
-`EVENT_NAME` ada:
+`ACTION_NAME` ada:
 1. `setDark` untuk mengatur Dark mode
 2. `setAccent` untuk mengatur aksen
 3. `setLanguage` untuk mengatur bahasa.
@@ -64,26 +69,26 @@ Misalkan kita punnya iframe naoTimes dengan ID: `naotimes-status`
 
 Maka kita bisa mengirimkan pesan ke iframe itu dengan cara:
 ```js
-var dataToSend = {event: "EVENT_NAME", target: "TARGET_DATA"};
+var dataToSend = {action: "ACTION_NAME", target: "TARGET_DATA"};
 document.getElementById("naotimes-status").contentWindow.postMessage(JSON.stringify(dataToSend), "*");
 ```
 
-Cukup ubah `EVENT_NAME` dan `TARGET_DATA` sesuai yang diberikan diatas, contoh aslinya seperti ini:
+Cukup ubah `ACTION_NAME` dan `TARGET_DATA` sesuai yang diberikan diatas, contoh aslinya seperti ini:
 > Atur ke dark mode
 ```js
-var dataToSend = {event: "setDark", target: true};
+var dataToSend = {action: "setDark", target: true};
 document.getElementById("naotimes-status").contentWindow.postMessage(JSON.stringify(dataToSend), "*");
 ```
 
 > Atur aksen ke warna merah
 ```js
-var dataToSend = {event: "setAccent", target: "red"};
+var dataToSend = {action: "setAccent", target: "red"};
 document.getElementById("naotimes-status").contentWindow.postMessage(JSON.stringify(dataToSend), "*");
 ```
 
 > Atur bahasa ke Bahasa Jepang
 ```js
-var dataToSend = {event: "setLanguage", target: "jp"};
+var dataToSend = {action: "setLanguage", target: "ja"};
 document.getElementById("naotimes-status").contentWindow.postMessage(JSON.stringify(dataToSend), "*");
 ```
 

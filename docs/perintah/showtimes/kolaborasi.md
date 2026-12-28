@@ -4,51 +4,25 @@ title: Kolaborasi
 
 # {{ $frontmatter.title }}
 
-Perintah ini hanya dapat dilakukan oleh admin yang terdaftar.
+Garap satu proyek bersama Fansub lain. Progresnya tersinkronisasi dan diumumkan di semua server yang ikut, dan bisa lebih dari 2 server.
 
-## Perintah
+Perintah ini hanya untuk Admin. Server yang diajak harus terdaftar di Showtimes.
 
-Perintah ini digunakan untuk melakukan Kolaborasi dengan Server lain yang terdaftar di Showtimes.
+| Perintah | Penjelasan |
+| --- | --- |
+| `/kolaborasi dengan server judul` | Ajak server lain untuk sebuah garapan |
+| `/kolaborasi konfirmasi kode` | Terima atau tolak ajakan dari server lain |
+| `/kolaborasi batalkan server kode` | Batalkan ajakan yang belum diterima |
+| `/kolaborasi putus judul` | Keluar dari kolaborasi |
 
-| Nama Command | Penjelasan |  Contoh  | Alias |
-|:------------:|:----------:|:--------:|:-----:|
-| !kolaborasi | Memunculkan bantuan perintah kolaborasi | !kolaborasi | !joint<br />!join<br />!koleb |
-| !kolaborasi dengan **[server_id_kolaborasi]** **[judul]** | Memulai proses kolaborasi dengan server/fansub lain, berikan kode unik yang diberikan bot ke admin server/fansub sebelah.<br />**[server_id_kolaborasi]**: Merupakan ID server yang ingin diajak kolaborasi (Harus terdaftar di database naoTimes)<br />**[judul]**: Judul garapan yang terdaftar, bisa disingkat sesingkat mungkin | !kolaborasi dengan 472705451117641729 kyuuketsuki | - |
-| !kolaborasi konfirmasi **[kode]** | Konfirmasi kolaborasi garapan dengan **[kode]** unik | !kolaborasi konfirmasi eyasd123hnbbq | - |
-| !kolaborasi putus **[judul]** | Memutuskan hubungan sinkronisasi data dengan semua fansub yang diajak kolaborasi<br />**[judul]**: Judul garapan yang terdaftar, bisa disingkat sesingkat mungkin | !kolaborasi putus kyuuketsuki | - |
-| !kolaborasi batalkan **[server_id_kolaborasi]** **[kode]** | Membatalkan kode konfirmasi kolaborasi dengan fansub lain<br />**[server_id_kolaborasi]**: Merupakan ID server yang ingin diajak kolaborasi (Harus terdaftar di database naoTimes)<br />**[kode]** merupakan kode unik yang dibuat saat melakukan `!konfirmasi dengan` | !kolaborasi batalkan 472705451117641729 eyasd123hnbbq | - |
+## Cara berkolaborasi
 
-### Penjelasan
-**Kegunaan:**<br />
-Mengsinkronasikan proses garapan dengan server lain yang terdaftar pada database naoTimes.<br />
-Kolaborasi bisa lebih dari 2 server.
+1. Jalankan `/kolaborasi dengan`, lalu pilih `server` dari daftar atau isi dengan ID servernya.
+2. Berikan kode yang muncul ke Admin server tersebut.
+3. Admin server tersebut menjalankan `/kolaborasi konfirmasi` dengan kode itu.
 
-:::caution Sedikit Info
-Jika salah satu server meng-update data untuk anime yang melakukan kolaborasi, maka akan meng-update data server lainnya juga dan akan di announce juga ke semua server yang berkolaborasi
-:::
+Jika salah satu server keluar dengan `/kolaborasi putus`, server lainnya tetap tersinkronisasi.
 
-**Penjelasan perintah**<br />
-- !kolaborasi dengan **[server_id_kolaborasi]** **[judul]**<br />
-Memulai proses kolaborasi dengan server/fansub lain, berikan kode unik yang diberikan bot ke admin server/fansub sebelah<br />
-Proses ini akan membuat kode unik yang hanya bisa dipakai oleh server yang ditarget.
-- !kolaborasi konfirmasi **[kode]**<br />
-Melakukan konfirmasi kolaborasi.<br />
-Jika anime sudah didaftar, maka akan di overwrite dari data yang mengajak kolaborasi.<br />
-Role akan dibuat otomatis dan tinggal diberikan ke staff.
-- !kolaborasi putus **[judul]**<br />
-Memutuskan hubungan sinkronisasi dengan semua fansub yang diajak kolaborasi<br />
-Server lain akan tetap tersinkronisasi (jika ada) dan tidak akan terpengaruh.
-- !kolaborasi batalkan **[server_id_kolaborasi]** **[kode]**<br />
-Menghanguskan kode yang telah dibuat<br />
-Jika terjadi kesalahan dan lain sebagainya.
+## Tanpa kode <Badge type="tip" text="Januari 2027" />
 
-## Dalam .gif
-
-### !kolaborasi dengan | !kolaborasi konfirmasi
-![kolaborasi dengan dan konfirmasi](https://p.ihateani.me/bkmjftha.gif)
-
-### !kolaborasi putus
-![kolaborasi putus](https://p.ihateani.me/xihrjfbw.gif)
-
-### !kolaborasi batalkan
-![kolaborasi batalkan](https://p.ihateani.me/vxxwzefe.gif)
+Setelah migrasi, anda tidak perlu lagi mengirim kode. Ajakan yang masuk dan keluar bisa langsung dipilih dari daftar di opsi `kode`, dan `/kolaborasi batalkan` tidak lagi meminta `server`.

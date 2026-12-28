@@ -13,99 +13,27 @@ function sidebarDocs(): DefaultTheme.SidebarItem[] {
       collapsed: false,
       items: [
         {
-          text: 'Animanga, VN, dan VTuber',
-          collapsed: true,
-          items: [
-            { text: 'Anime & Manga', link: '/docs/perintah/anivn/animanga' },
-            { text: 'Visual Novel', link: '/docs/perintah/anivn/vn' },
-            { text: 'VTuber', link: '/docs/perintah/anivn/vtuber' }
-          ]
-        },
-        {
-          text: 'NSFW',
-          collapsed: true,
-          items: [
-            { text: 'nH', link: '/docs/perintah/bahaya/nh' },
-            { text: 'ImageBooru', link: '/docs/perintah/bahaya/imagebooru' },
-          ]
-        },
-        {
-          text: '"Fun"',
-          collapsed: true,
-          items: [
-            { text: 'Info Peladen dan User', link: '/docs/perintah/fun/info' },
-            { text: 'Tanya Bot', link: '/docs/perintah/fun/tanya' },
-            { text: 'Random', link: '/docs/perintah/fun/random' },
-            { text: 'Reaksi Kustom', link: '/docs/perintah/fun/reaksi' },
-            { text: 'Pengingat', link: '/docs/perintah/fun/pengingat' },
-          ]
-        },
-        {
-          text: 'Kutubuku',
-          collapsed: true,
-          items: [
-            { text: 'KBBI dan Tesaurus', link: '/docs/perintah/kutubuku/kbbi' },
-            { text: 'Antonim dan Sinonim', link: '/docs/perintah/kutubuku/kateglo' },
-            { text: 'Padanan Kata', link: '/docs/perintah/kutubuku/padanan' },
-            { text: 'Merriam Webster', link: '/docs/perintah/kutubuku/webster' },
-            { text: 'Jisho', link: '/docs/perintah/kutubuku/jisho' },
-            { text: 'Translasi', link: '/docs/perintah/kutubuku/translasi' },
-            { text: 'Matematika', link: '/docs/perintah/kutubuku/matematika' },
-          ]
-        },
-        {
-          text: 'Moderasi',
-          collapsed: true,
-          items: [
-            { text: 'Automoderasi', link: '/docs/perintah/mod/automod' },
-            { text: 'Kanal', link: '/docs/perintah/mod/kanal' },
-            { text: 'Pesan', link: '/docs/perintah/mod/pesan' },
-            { text: 'Pengguna', link: '/perintah/mod/pengguna' },
-            { text: 'Utas atau Thread', link: '/docs/perintah/mod/thread' },
-            { text: 'Pencatatan Peladen', link: '/docs/perintah/mod/log' },
-          ]
-        },
-        {
-          text: 'Peninjau Website',
-          link: '/docs/perintah/peninjau/',
-          collapsed: true,
-          items: [
-            { text: 'Anibin', link: '/docs/perintah/peninjau/anibin' },
-            { text: 'Cuaca', link: '/docs/perintah/peninjau/cuaca' },
-            { text: 'Kurs Mata Uang', link: '/docs/perintah/peninjau/kurs' },
-            { text: 'Pencari Saus', link: '/docs/perintah/peninjau/saus' },
-          ]
-        },
-        {
           text: 'Showtimes',
           collapsed: false,
           items: [
             { text: 'Introduksi', link: '/docs/perintah/showtimes/' },
             { text: 'Pengunjung', link: '/docs/perintah/showtimes/user' },
             { text: 'Staf', link: '/docs/perintah/showtimes/staff' },
-            { text: 'Administrasi', link: '/perintah/showtimes/admin' },
+            { text: 'Administrasi', link: '/docs/perintah/showtimes/admin' },
             { text: 'Alias', link: '/docs/perintah/showtimes/alias' },
             { text: 'Kolaborasi', link: '/docs/perintah/showtimes/kolaborasi' },
+            { text: 'FansubDB', link: '/docs/perintah/showtimes/fansubdb' },
           ]
         },
-        {
-          text: 'Musik',
-          link: '/docs/perintah/musik/',
-          collapsed: true,
-          items: [
-            { text: 'Perintah', link: '/docs/perintah/musik/cmd' },
-          ]
-        },
-        {
-          text: 'FansubRSS',
-          link: '/docs/perintah/fansubrss',
-          collapsed: false,
-        },
-        {
-          text: 'Voting dan Giveaway',
-          link: '/docs/perintah/vote',
-          collapsed: false,
-        }
+        { text: 'FansubRSS', link: '/docs/perintah/fansubrss' },
+        { text: 'Anime, Manga, dan VN', link: '/docs/perintah/anime' },
+        { text: 'Kamus dan Translasi', link: '/docs/perintah/kamus' },
+        { text: 'Pemutar Musik', link: '/docs/perintah/musik/' },
+        { text: 'Game', link: '/docs/perintah/game' },
+        { text: 'Alat Bantu', link: '/docs/perintah/alat' },
+        { text: 'Hiburan', link: '/docs/perintah/hiburan' },
+        { text: 'Voting dan Giveaway', link: '/docs/perintah/vote' },
+        { text: 'Informasi dan Bahasa', link: '/docs/perintah/bot' },
       ]
     },
     {

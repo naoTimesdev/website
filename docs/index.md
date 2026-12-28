@@ -31,11 +31,11 @@ Bot ini dibuat oleh saya sendiri (N4O) pada 21 Maret 2019 karena gabut.
 Males setup sendiri? Mau simpel dan cepat?
 
 1. Invite Bot dengan klik link ini: [Invite Bot](/invite)
-2. Masuk ke [naoTimes WebUI](https://panel.naoti.me/) untuk registrasi!
-3. Tambah Proyek baru ke bot via WebUI maupun Bot!
+2. [Daftarkan server anda](/docs/perintah/showtimes/admin#mendaftarkan-server) ke Showtimes.
+3. Tambah garapan baru lewat [`/tambahutang`](/docs/perintah/showtimes/admin#menambah-garapan) atau [WebUI](/docs/integrasi/naotimesui).
 
 :::info
-Langkah di atas merupakan langkah yang ingin menambah Showtimes ke server Discordnya, jika tidak menginginkannya, tidak usah dan cukup invite bot saja.
+Langkah 2 dan 3 hanya untuk yang ingin memakai Showtimes. Untuk fitur lainnya, cukup invite Bot saja.
 :::
 
 
