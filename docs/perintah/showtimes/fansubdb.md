@@ -4,7 +4,11 @@ title: FansubDB
 
 # {{ $frontmatter.title }}
 
-Hubungkan garapan anda dengan [FansubDB](https://fansubdb.com/) supaya statusnya ikut diperbarui otomatis.
+Hubungkan garapan anda dengan [FansubDB](https://db.silveryasha.id/) supaya statusnya ikut diperbarui otomatis.
+
+:::warning Sementara tidak tersedia
+FansubDB sudah pindah ke situs baru dengan API yang berbeda, jadi perintah di laman ini dan pembaruan status otomatis belum bisa dipakai. Fitur Showtimes lainnya tetap berjalan seperti biasa.
+:::
 
 | Perintah | Penjelasan |
 | --- | --- |
