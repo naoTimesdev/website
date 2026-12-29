@@ -4,32 +4,39 @@ title: Pemutar Musik
 
 # {{ $frontmatter.title }}
 
-Pada versi 3.0.0, naoTimes mendapatkan fitur baru yaitu pemutar musik.
+Putar musik di kanal suara. Semua perintah di sini hanya bisa dipakai di dalam server.
 
-Pemutar musik ini diprakasai oleh [Lavalink](https://github.com/freyacodes/Lavalink) dan juga [Spotilava](https://github.com/noaione/spotilava).
+Masuk ke kanal suara, lalu jalankan `/musik play query:judul lagu`. Anda bisa mengisi `query` dengan kata kunci atau tautan, misalnya dari YouTube, SoundCloud, atau Spotify.
 
-Thumbnailing untuk beberapa platform didukung oleh `naoTimes Glitch` dan `TTVThumb` sebuah webhost yang ada di Glitch untuk membuat thumbnail untuk beberapa source platform.
+## Pemutaran
 
-Kedua modul tersebut membolehkan bot memutar musik dengan stabil.
+| Perintah | Penjelasan |
+| --- | --- |
+| `/musik join [kanal]` | Panggil Bot ke kanal suara |
+| `/musik play query` | Putar lagu atau masukkan ke antrean |
+| `/musik nowplaying` | Lihat lagu yang sedang diputar |
+| `/musik lirik [kueri]` | Lihat lirik lagu yang sedang diputar, atau cari lirik lain |
+| `/musik skip` | Lewati lagu yang sedang diputar |
+| `/musik jeda` | Jeda pemutar musik |
+| `/musik lanjut` | Lanjutkan pemutar musik |
+| `/musik stop` | Hentikan musik dan kosongkan antrean |
+| `/musik leave` | Keluarkan Bot dari kanal suara |
+| `/musik volume [volume]` | Lihat atau atur volume (1–100) |
+| `/musik repeat [mode]` | Lihat atau atur mode ulang: Mati, Satu lagu, atau Semua lagu |
+| `/musik delegasi member` | Serahkan peran DJ ke orang lain |
+| `/musik info` | Lihat informasi pemutar musik |
 
-## Fitur
+## Antrean
 
-naoTimes support menyetel musik dari platform berikut:
-- Youtube (Pencarian maupun URL) + Youtube Music (Termasuk Stream)
-- Twitch Stream
-- Soundcloud
-- Bandcamp
-- **Spotify (Native)**
-- **Tidal (Native)**
+| Perintah | Penjelasan |
+| --- | --- |
+| `/musik queue list` | Lihat antrean |
+| `/musik queue remove posisi` | Hapus lagu dari antrean |
+| `/musik queue move dari ke` | Pindahkan posisi lagu di antrean |
+| `/musik queue clear` | Kosongkan antrean |
 
-Fitur Spotify ini merupakan playback langsung dari Spotify dan tidak melalui 3rd party seperti Youtube.
-Fitur Tidal juga merupakan playback langsung dari Tidal dan tidal melalui 3rd party, untuk bot official kami menyediakan sampai kualitas Master.
+## Siapa yang bisa mengatur?
 
-Sedikit peringatan bahwa fitur Spotify dapat hilang kapan saja dan sangat tidak stabil. Untuk fitur Tidal sendiri, sama seperti fitur Spotify ini lebih tidak stabil lagi dikarenakan file size dan Lavaplayer terkadang gagal melakukan playback.
+Beberapa perintah, seperti `/musik stop` dan mengubah volume, hanya bisa dipakai oleh DJ atau orang dengan izin **Manage Server** atau **Manage Channels**.
 
-Fitur lain:
-- Sistem queue
-- Skip feature
-- Repeat feature
-- Pencarian lirik via Genius
-- Delegasi otomatis dan manual ke host lain.
+`/musik skip` langsung melewati lagu jika dipakai oleh mereka atau orang yang meminta lagunya. Selain itu, Bot akan membuka voting dengan orang di kanal suara yang sama.

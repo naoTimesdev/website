@@ -4,37 +4,53 @@ title: FansubRSS
 
 # {{ $frontmatter.title }}
 
-FansubRSS merupakan sistem RSS yang tersedia di Bot naoTimes, walaupun namanya **Fansub**RSS, fitur ini dapat digunakan oleh siapa aja dengan batasan.
+Umumkan rilisan baru dari umpan RSS ke kanal Discord anda. Walaupun namanya **Fansub**RSS, fitur ini bisa dipakai siapa saja.
 
-Fitur ini tersedia dalam 2 macam, Fitur normal, atau Premium.
+Semua perintah di sini membutuhkan izin **Manage Server**.
 
-Fitur Normal
-- 1 RSS
-- Interval 5 menit
-- Support melalui [Server](https://discord.gg/7KyYecn).
+## Mulai cepat
 
-Fitur Premium
-- Semua fitur Normal
-- 3 RSS
-- Interval 2 menit
-- Support di kanal [`#bantuan-premium`](https://discord.gg/ufdF8M5JxP)
-
-Untuk mendapatkan fitur premium, mohon donasi di [Trakteer](https://trakteer.id/noaione) setiap bulan dengan nominal Rp10.000, setelah itu mohon join [Support Discord](https://discord.gg/7KyYecn), dan kontak @noaione lewat situ.
+1. Jalankan `/fansubrss aktifkan url:https://fansub.anda/feed` di kanal tujuan.
+2. Jalankan `/fansubrss terakhir` untuk melihat hasilnya dengan rilisan terakhir.
+3. Ubah tampilannya dengan `/fansubrss pesan` dan `/fansubrss embed`.
 
 ## Perintah
 
-| Nama Command | Penjelasan |  Contoh  | Alias |
-|:------------:|:----------:|:--------:|:-----:|
-| !fansubrss | Melihat bantuan untuk perintah FansubRSS | !fansubrss | !rss |
-| !fansubrss aktifkan **[channel_id]** | Mengaktifkan FansubRSS pada sebuah kanal di mana perintah dipakai jika **[channel_id]** tidak diberikan.<br />**[channel_id]** opsional. | !fansubrss aktifkan<br />!fansubrss aktifkan 557945385792831518 | !fansubrss activate |
-| !fansubrss deaktivasi | Menonaktifkan FansubRSS | !fansubrss deaktivasi | !fansubrss deactivate |
-| !fansubrss tambah **[channel_id]** | Menambah Feed baru ke kanal di mana perintah dipakai jika **[channel_id]** tidak diberikan.<br />**[channel_id]** opsional.<br />💳 Hanya untuk Premium | !fansubrss tambah<br />!fansubrss tambah 557945385792831518 | !fansubrss add |
-| !fansubrss hapus | Menghapus sebuah Feed dari list, ini tidak akan menonaktifkan FansubRSS dari server jika dihapus semua. | !fansubrss hapus | !fansubrss remove |
-| !fansubrss format | Melakukan formatting bagaimana RSS/Feed harus dikirim ke kanal yang ditentukan | !fansubrss format | - |
-| !fansubrss atur | Mengatur URL Feed dan Kanal Teks yang dipakai untuk mengirim RSS | !fansubrss atur | !fansubrss configure<br />!fansubrss edit<br />!fansubrss ubah |
-| !fansubrss terakhir | Mengambil Entri terbaru pada feed<br />Biasa dipakai untuk tes formatting | !fansubrss terakhir | !fansubrss latest<br />!fansubrss terbaru |
-| !fansubrss premium **[kode]** | Mengaktifkan fitur premium dengan **[kode]** yang diberikan<br />Jika **[kode]** tidak diberikan, akan memberikan informasi tentang fitur Premium | !fansubrss premium<br />!fansubrss premium abcdefghijklm1234 | - |
+Opsi `[feed]` bisa dikosongkan jika anda hanya punya satu RSS.
 
-## Dalam .gif
+| Perintah | Penjelasan |
+| --- | --- |
+| `/fansubrss aktifkan url [kanal]` | Aktifkan FansubRSS. Tanpa `kanal`, kanal saat ini yang dipakai |
+| `/fansubrss tambah url [kanal]` | Tambah RSS lain (Premium untuk lebih dari dua) |
+| `/fansubrss atur [feed] [url] [kanal]` | Ubah URL atau kanal sebuah RSS |
+| `/fansubrss pesan [feed]` | Atur pesan teks untuk setiap rilisan |
+| `/fansubrss embed bagian [nilai] [feed]` | Atur embed untuk setiap rilisan |
+| `/fansubrss data [feed]` | Lihat data yang bisa dipakai di pesan dan embed |
+| `/fansubrss terakhir [feed]` | Lihat contoh hasil dari rilisan terakhir |
+| `/fansubrss premium` | Lihat status Premium |
+| `/fansubrss deaktivasi` | Nonaktifkan FansubRSS dan **hapus semua RSS** |
 
-WIP
+## Mengatur pesan dan embed
+
+Tulis nama data di dalam kurung kurawal untuk mengisinya otomatis, contohnya:
+
+```
+Rilisan baru: {title}
+{link}
+```
+
+Setiap RSS punya data yang berbeda, gunakan `/fansubrss data` untuk melihat daftarnya.
+
+Untuk embed, pilih `bagian` yang ingin diubah lalu isi `nilai`. Kosongkan `nilai` untuk menghapus bagian itu. Warna memakai format heksadesimal seperti `#aabbcc`, dan Timestamp diisi `ya` atau `tidak`.
+
+**Contoh**: `/fansubrss embed bagian:Judul nilai:{title}`
+
+## Premium
+
+| | Normal | Premium |
+| --- | --- | --- |
+| Jumlah RSS | 2 | 5 |
+| Interval | 5 menit | 2 menit |
+| Bantuan | [Server bantuan](https://discord.gg/7KyYecn) | [`#bantuan-premium`](https://discord.gg/ufdF8M5JxP) |
+
+Lihat halaman [Donasi](/donasi) untuk mendapatkan Premium.

@@ -2,73 +2,120 @@
 title: naoTimes WebUI
 ---
 
+<logo-banner webui>nao<b>Times</b></logo-banner>
+
 # {{ $frontmatter.title }}
 
-naoTimes WebUI atau Showtimes WebUI merupakan sebuah Dashboard untuk mengatur status garapan, menambah garapan, maupun menghapus garapan melalu browser anda!
+Atur garapan, staf, dan server Showtimes anda langsung dari browser. Dengan _update_ cepat ke bot Discord.
 
-:::info 
+:::info
 Akses di sini: [https://panel.naoti.me/](https://panel.naoti.me/)
 :::
 
-Cukup melakukan `!showui` di Server Discord anda, atau DM/PM Bot dengan server ID-nya, anda dapat mengakses WebUI naoTimes!
+## Masuk
 
-Progress untuk Integrasi ini dapat dilihat di **[Notion](https://www.notion.so/15e0f92063284be5a778feee1ec30bea?v=807e65a376b04062aab230ee5f762095)**
+Satu akun dipakai untuk semua server yang anda pegang. Anda bisa masuk dengan:
 
-## Fitur
-**Versi 0.1.0**
-- 📺 Menambah Proyek Baru
-- 👀 Melihat Proyek yang masih dikerjakan maupun yang sudah
-- 📈 Statistik
-- ✏ Merubah status episode dengan mudah
-- 👯‍♂️ Merubah staff (masih harus tetap mengambil User Discord ID)
-- 🌙 Mode Gelap (dan Mode Cerah 🌞)
-- ✨ Embed untuk Website! (Akses di Pengaturan)
-- 💬 Merubah kanal announcement progres proyek
-- 🤖 Live Update ke Bot
+- **Discord**, pilih "Masuk dengan Discord". Akunnya dibuat otomatis.
+- **Email dan kata sandi**, pilih "Buat akun" terlebih dahulu.
+- **_Passkey_**, misalnya sidik jari atau PIN perangkat anda. Email tidak wajib diisi.
 
-**Versi 0.2.0**
-- 🎩 Menambah/Menghapus Admin Showtimes
-- 🅱 Menambah/Hapus alias dari Web
-- 💥 Menghapus server dari Showtimes
+:::tip Sudah memakai Showtimes sebelum 2027?
+Masuk dengan Discord yang sama, dan semua server serta garapan anda akan langsung muncul. Jika anda membuat akun dengan email atau _passkey_, hubungkan Discord anda di laman Akun.
 
-### Akan Datang
-- 🔡 Lebih banyak Bahasa
-- 🤝 Kolaborasi via Web
+ID server dan kode rahasia dari `/showui` tidak dipakai lagi.
+:::
 
-## .gif
+Di laman **Akun** anda bisa mengganti nama, gambar, email, dan kata sandi, menambah _passkey_, menghubungkan Discord, membuat [kunci API](#kunci-api), atau menghapus akun.
 
-### Overview Panel
+## Mulai memakai
 
-![Overview](/img/ntui/overview.gif)
+1. [Undang Bot](/invite) ke server Discord anda, supaya kanal dan stafnya bisa dicari.
+2. Masuk ke WebUI dengan Discord.
+3. Pilih "Tambah peladen", lalu pilih server Discord anda. Hanya pemilik server Discord yang bisa menambahkannya.
+4. Buka pengaturan server, lalu isi "Kanal pengumuman" supaya progres garapan diumumkan di sana.
+5. Pilih "Tambah proyek", lalu cari judulnya.
+6. Buka garapannya, lalu isi stafnya.
 
-### Edit Staff
+Tidak memakai Discord? Pilih "Tambah tanpa Discord". Server Discord bisa dihubungkan nanti dari pengaturan server.
 
-![Edit Staff](/img/ntui/ubahStaff.gif)
+Server juga bisa didaftarkan dari Discord dengan [`/daftar`](/docs/perintah/showtimes/admin#mendaftarkan-server).
 
-### Edit Status Episode
+## Garapan
 
-![Edit Episode](/img/ntui/merubahEpisode.gif)
+### Menambah garapan
 
-### Tambah Garapan
+Cari judulnya, dan poster, episode, serta tanggal tayangnya diisi otomatis dari sumber berikut:
 
-![Adding Project](/img/ntui/tambahGarapan.gif)
+| Sumber | Untuk |
+| --- | --- |
+| Anilist | Anime, manga, dan novel ringan |
+| TMDB | Film |
+| VNDB | Novel visual |
 
-### Hapus Garapan
+Jika servernya terhubung ke Discord, role untuk garapan tersebut bisa sekalian dibuatkan.
 
-![Remove Project](/img/ntui/hapusGarapan.gif)
+### Mencatat progres
 
-### Mengatur Akun
+- Tekan sebuah posisi untuk menandainya selesai atau belum.
+- Pilih "Rilis" saat episodenya sudah rilis. Tautan rilisannya bisa ikut diisi.
+- Pilih "Ubah banyak" untuk mengubah beberapa episode sekaligus.
+- Centang "Tanpa pengumuman" jika perubahannya tidak perlu diumumkan di Discord.
 
-![Settings](/img/ntui/settingsOverview.gif)
+Garapan yang belum selesai juga bisa menampilkan perkiraan kapan episode berikutnya rilis.
 
-### Embed
+### Mengubah garapan
 
-![Embedding](/img/ntui/embedThingy.gif)
+- Ubah judul, poster, dan alias.
+- Tambah, ubah, atau hapus episode, termasuk judul, tanggal tayang, dan alasan delay.
+- Ganti staf dengan mencari namanya di server Discord anda, tidak perlu ID.
+- Tambah posisi kustom, lengkap dengan terjemahan namanya.
+- Ubah status garapan menjadi "Berjalan", "Ditunda", atau "Diarsipkan". Garapan yang diarsipkan tidak bisa diubah sampai statusnya diganti lagi.
 
-### Ubah/Atur Admin
+### Mencari garapan
 
-![Admin](/img/ntui/adminChange.gif)
+Saring daftar garapan dengan "Tugasku" untuk melihat yang menunggu anda, atau "Siap rilis" untuk yang semua posisinya sudah selesai.
 
-### Ubah/Atur Alias
+## Anggota server
 
-![Aliases](https://media.discordapp.net/attachments/427065668890787846/829615996628107264/iKhgeWecv4.gif)
+Tambahkan anggota dari pengaturan server, lalu pilih hak aksesnya:
+
+| Hak akses | Bisa apa |
+| --- | --- |
+| Pemilik | Semuanya, termasuk menghapus server dan menunjuk Admin. Hanya ada satu di setiap server |
+| Admin | Mengatur server, anggota, dan FansubRSS |
+| Pengelola | Menambah, mengubah, dan menghapus semua garapan, serta mengatur kolaborasi |
+| Pengelola proyek | Mengubah garapan yang dipilihkan untuknya |
+
+Setiap hak akses juga bisa melakukan semua yang ada di bawahnya.
+
+Staf tidak perlu menjadi anggota server. Mereka bisa menandai posisinya sendiri, dan QC juga bisa merilis episodenya.
+
+## Kolaborasi
+
+1. Buka garapannya, pilih "Kolaborasi", lalu cari dan undang server lain.
+2. Pengelola server tersebut menerima atau menolak ajakannya di WebUI, tanpa perlu kode.
+
+Setelah diterima, progresnya sama di semua server yang ikut. Jika server tersebut sudah punya garapan yang sama, keduanya digabung.
+
+Kolaborasi juga bisa diatur [lewat Bot](/docs/perintah/showtimes/kolaborasi).
+
+## FansubRSS
+
+Tambah dan atur [FansubRSS](/docs/perintah/fansubrss) dari menu "RSS". Pesan dan embednya bisa dilihat dulu di pratinjau, memakai rilisan terakhir dari umpan anda.
+
+## Status di website anda
+
+Salin "Kode sematan" dari pengaturan server untuk menampilkan progres garapan di website anda. Bahasa, warna, dan temanya bisa dipilih di sana. Penjelasan lengkapnya ada di [Status Proyek di Website](/docs/integrasi/website).
+
+## Kunci API
+
+Buat kunci API di laman Akun untuk mengakses data Showtimes dari program anda sendiri. Pilih hanya izin yang dibutuhkan, dan langsung salin kuncinya karena hanya ditampilkan sekali.
+
+:::warning
+Jangan bagikan kunci API anda. Jika terlanjur bocor, hapus kuncinya di laman Akun dan buat yang baru.
+:::
+
+## Tampilan dan bahasa
+
+WebUI punya tema terang dan gelap, dan tersedia dalam bahasa Indonesia, Inggris, Jepang, Jawa, Sunda, dan Melayu (Rumi dan Jawi).

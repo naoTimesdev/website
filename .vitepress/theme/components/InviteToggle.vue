@@ -9,23 +9,15 @@ const props = defineProps<{
     oauth?: boolean;
 }>();
 
-const isFeature = computed(() => props.pid.startsWith('ntfeatures-'));
-
 const emit = defineEmits<{
-    perms: [string, boolean]
-    feature: [string, boolean]
+    toggle: [boolean]
 }>();
 
 const toggle = (value: boolean) => {
-    if (props.globalToggle && props.pid !== 'administrator') {
+    if (isDisabled.value) {
         return;
     }
-
-    if (isFeature.value) {
-        emit('feature', props.pid, value);
-    } else {
-        emit('perms', props.pid, value);
-    }
+    emit('toggle', value);
 };
 
 const isDisabled = computed(() => props.strict || (props.pid !== 'administrator' && props.globalToggle));

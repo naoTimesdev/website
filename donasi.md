@@ -16,6 +16,6 @@ Jika anda ingin berdonasi kepada kami, anda dapat menggunakan website-website be
 
 Dengan berdonasi dengan nominal minimal <u>**IDR 15.000**</u> atau <u>**1$**</u>, anda dapat mengakses fitur premium berikut:
 - FansubRSS Premium
-  - 3 RSS
+  - 5 RSS
   - Rate refresh lebih cepat (2 menit dibanding 5 menit)
   - Support premium

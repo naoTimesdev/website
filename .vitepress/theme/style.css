@@ -45,9 +45,9 @@
 
 :root {
   --vp-c-orange-3: #FF6933;
-  --vp-c-orange-2: #FD8455;
-  --vp-c-orange-1: #FBA078;
-  --vp-c-orange-soft: #FCDFCF;
+  --vp-c-orange-2: #CC440E;
+  --vp-c-orange-1: #B03A0C;
+  --vp-c-orange-soft: rgba(255, 105, 51, 0.14);
 
   --vp-c-default-1: var(--vp-c-gray-1);
   --vp-c-default-2: var(--vp-c-gray-2);
@@ -73,6 +73,11 @@
   --vp-c-danger-2: var(--vp-c-red-2);
   --vp-c-danger-3: var(--vp-c-red-3);
   --vp-c-danger-soft: var(--vp-c-red-soft);
+}
+
+.dark {
+  --vp-c-orange-2: #FD8455;
+  --vp-c-orange-1: #FBA078;
 }
 
 /**

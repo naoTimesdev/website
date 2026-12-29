@@ -92,7 +92,7 @@ Di laman ini, saya akan menulis semua perubahan pada Bot naoTimes
 ### Versi 2.0.3
 - Command `!giveaway`
 - Menggunakan sistem baru untuk parsing waktu `3d30m` etc.
-- Command [Image Board](/docs/perintah/bahaya/imagebooru)
+- Command [Image Board](/docs/perintah/hiburan#imageboard)
 - KBBI akan memberikan saran entri kalo tidak bisa menemukan kata yang dicari
 - Otomatis menambah role yang dibuat atau yang dibuat oleh bot ke list member pas tambah utang.
 
@@ -109,15 +109,21 @@ Di laman ini, saya akan menulis semua perubahan pada Bot naoTimes
 - Penambahan support native [Tidal](https://tidal.com/browse) untuk pemutar musik.
 
 ## Versi 3.1.0
-**Akan datang**
-
 - Ganti balik ke [discord.py](https://github.com/Rapptz/discord.py) untuk library internal.
 - Perintah Pengingat
 - Perbaikan beberapa modul musik
-- Fitur lirik sekarang menggunakan data dari Musixmatch, Spotify, Genius, dan lain-lain.
-- **Showtimes** mendapatkan fitur baru: [`!aturrole`](/docs/perintah/showtimes/admin)
+- Fitur lirik sekarang menggunakan data dari Musixmatch, Genius, dan lain-lain.
+- **Showtimes** mendapatkan fitur baru: [posisi kustom](/docs/perintah/showtimes/admin#posisi-kustom)
 
 ## Versi 3.2.0
-**Akan datang**
+- Semua perintah pindah ke [Slash Command](/docs/perintah/), perintah dengan awalan `!` dihapus.
+- Perintah dikelompokkan, contohnya `!kbbi` menjadi `/kamus kbbi`.
+- Bahasa Bot bisa diatur untuk setiap server dengan [`/bahasa`](/docs/perintah/bot#bahasa).
+- Menghapus moderasi, automod, pencatatan server, nHentai, VTuber, Anibin, dan Reaksi Kustom.
 
-- Sistem playlist musik
+### Januari 2027
+- Showtimes pindah ke infrastruktur baru, [baca selengkapnya](/blog/2026-12-28-migrasi).
+- [`/daftar`](/docs/perintah/showtimes/admin#mendaftarkan-server) menggantikan `/showui`.
+- [naoTimes WebUI](/docs/integrasi/naotimesui) baru.
+- [Kolaborasi](/docs/perintah/showtimes/kolaborasi) tanpa mengirim kode.
+- Tautan rilisan di `/rilis`.

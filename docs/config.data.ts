@@ -1,7 +1,7 @@
 export default {
     load() {
         return {
-            version: '3.1.0rc1',
+            version: '3.2.0b1',
             announcements: [
                 {
                     id: 'privacy-update-notice-20211123',

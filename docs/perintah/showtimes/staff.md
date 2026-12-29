@@ -4,47 +4,54 @@ title: Staf
 
 # {{ $frontmatter.title }}
 
-Semua perintah di sini hanya dapat digunakan oleh staff yang mengerjakan proyek tertentu.
+Anda hanya bisa mengubah posisi yang anda pegang. Admin bisa mengubah semua posisi.
 
-## Perintah
+## Menandakan progres
 
-| Nama Command | Penjelasan |  Contoh  | Alias |
-|:------------:|:----------:|:--------:|:-----:|
-| !beres **[posisi]** **[judul]** | Menandakan posisi garapan episode yang telah dikerjakan.<br />**[posisi]**: tl, tlc, enc, ed, tm, ts, atau qc <br />(Translator, Translation Checker, Encoder, Editor, Timer, Typesetter, Quality Checker)<br />**[judul]**: Judul garapan yang terdaftar, bisa disingkat sesingkat mungkin | !beres enc hitoribocchi | !done |
-| !gakjadi **[posisi]** **[judul]** | Menandakan posisi garapan episode yang telah dikerjakan tetapi ada kesalahan dan ingin diulang.<br />**[posisi]**: tl, tlc, enc, ed, tm, ts, atau qc <br />(Translator, Translation Checker, Encoder, Editor, Timer, Typesetter, Quality Checker)<br />**[judul]**: Judul garapan yang terdaftar, bisa disingkat sesingkat mungkin | !gakjadi enc hitoribocchi | !undone<br />!cancel |
-| !tandakan **[posisi]** **[episode]** **[judul]** | Mengubah status posisi untuk episode tertentu dari belum ke sudah atau sebaliknya.<br />**[posisi]**: tl, tlc, enc, ed, tm, ts, atau qc <br />(Translator, Translation Checker, Encoder, Editor, Timer, Typesetter, Quality Checker)<br />**[episode]**: Episode yang ingin diubah tandanya<br />**[judul]**: Judul garapan yang terdaftar, bisa disingkat sesingkat mungkin<br />Note: Akan otomatis terubah dari ``beres`` ke ``belum beres`` atau sebaliknya jika perintah ini dipakai<br />perintah ini tidak akan mengannounce perubahan ke channel publik | !tandakan enc 3 hitoribocchi | !mark |
-| !rilis <...> | Merilis garapan!<br />***Hanya bisa dipakai oleh Admin atau tukang QC***<br />Penjelasan ada di bawah ini. | !rilis kyuuketsuki<br />!rilis batch 3 kyuuketsuki<br />!rilis semua kyuuketsuki | !release |
-| !batalrilis <...> | Membatalkan rilisan garapan!<br />***Hanya bisa dipakai oleh Admin atau tukang QC***<br />Penjelasan ada di bawah ini. | !batalrilis kyuuketsuki<br />!batalrilis batch 3 kyuuketsuki<br />!batalrilis semua kyuuketsuki | - |
+| Perintah | Penjelasan | Contoh |
+| --- | --- | --- |
+| `/beres judul posisi` | Tandakan posisi sudah selesai di episode yang sedang digarap | `/beres judul:hitoribocchi posisi:Encoder` |
+| `/gakjadi judul posisi` | Batalkan `/beres` | `/gakjadi judul:hitoribocchi posisi:Encoder` |
+| `/tandakan judul posisi episode` | Ubah status posisi di episode tertentu, dari belum ke sudah atau sebaliknya | `/tandakan judul:hitoribocchi posisi:Encoder episode:3` |
 
-Mau `!rilis` ataupun `!batalrilis` sama saja untuk penjelasannya.
+`/beres` dan `/gakjadi` diumumkan ke kanal progres, sedangkan `/tandakan` tidak.
 
-!rilis **[judul]**<br />
-Merilis episode dari judul yang dikerjakan<br />
+Pilih `posisi` dari daftar yang muncul:
 
-!rilis batch **[jumlah]** **[judul]**<br />
-Merilis jumlah episode tertentu dari judul yang dikerjakan<br />
+| Kode | Posisi |
+| --- | --- |
+| `TL` | Translator |
+| `TLC` | Translation Checker |
+| `ENC` | Encoder |
+| `ED` | Editor |
+| `TM` | Timer |
+| `TS` | Typesetter |
+| `QC` | Quality Checker |
 
-!rilis semua **[judul]**<br />
-Merilis semua episode dari judul yang dikerjakan
+Garapan anda juga bisa punya [posisi kustom](/docs/perintah/showtimes/admin#posisi-kustom).
 
-:::tip Note
-Untuk perintah !rilis batch, terdapat <strong>[jumlah]</strong> episode yang mau dirilis.
-Penghitungannya adalah <strong>Episode terakhir yang sedang dikerjakan ditambah jumlah</strong>.<br />
-Misalkan lagi <strong>ngerjain Episode 4</strong>, terus mau <strong>rilis sampai episode 7</strong><br />
-Total dari <strong>Episode 4 sampai 7 ada 4</strong> (4, 5, 6, dan 7)<br />
-Maka tulis <strong>jumlahnya 4</strong>
+## Merilis episode
+
+Perintah ini hanya bisa dipakai oleh Admin dan QC garapan tersebut.
+
+> `/rilis judul [mode] [jumlah] [tautan]`
+
+> `/batalrilis judul [mode] [jumlah]`
+
+| Mode | Yang dirilis | Contoh |
+| --- | --- | --- |
+| Satu episode (bawaan) | Episode yang sedang digarap | `/rilis judul:kyuuketsuki` |
+| Batch | Beberapa episode, sesuai `jumlah` | `/rilis judul:kyuuketsuki mode:Batch jumlah:4` |
+| Semua | Semua episode yang tersisa | `/rilis judul:kyuuketsuki mode:Semua` |
+
+`/batalrilis` memakai mode yang sama, tetapi mundur dari episode terakhir yang sudah dirilis.
+
+:::tip Menghitung jumlah untuk Batch
+Hitungannya dimulai dari episode yang sedang digarap. Jika anda sedang menggarap episode 4 dan ingin merilis sampai episode 7, tulis `jumlah:4` (episode 4, 5, 6, dan 7).
 :::
 
-## Dalam .gif
+### Tautan rilisan
 
-### !beres
-![beres](https://p.ihateani.me/rodtjtfv.gif)
+Isi opsi `tautan` di `/rilis` untuk menyertakan tautan rilisannya.
 
-### !gakjadi
-![gakjadi](https://p.ihateani.me/vzeaykii.gif)
-
-### !tandakan
-![tandakan](https://p.ihateani.me/epvlcgyr.gif)
-
-### !rilis | !rilis batch | !rilis semua
-![rilis](https://p.ihateani.me/tdiyikja.gif)
+**Contoh**: `/rilis judul:kyuuketsuki tautan:https://fansub.anda/kyuuketsuki-04`
