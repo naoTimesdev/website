@@ -19,7 +19,7 @@ Showtimes adalah sistem untuk melacak garapan Fansub anda. Staf menandakan progr
 | Halaman | Untuk siapa | Perintah |
 | --- | --- | --- |
 | [Pengunjung](/docs/perintah/showtimes/user) | Semua orang | `/tagih`, `/jadwal`, `/staff` |
-| [Staf](/docs/perintah/showtimes/staff) | Staf garapan | `/beres`, `/gakjadi`, `/tandakan`, `/rilis`, `/batalrilis` |
+| [Staf](/docs/perintah/showtimes/staff) | Staf garapan | `/tugas`, `/beres`, `/gakjadi`, `/tandakan`, `/rilis`, `/batalrilis` |
 | [Administrasi](/docs/perintah/showtimes/admin) | Admin | `/tambahutang`, `/ubahdata`, `/delay`, `/hapusdelay` |
 | [Alias](/docs/perintah/showtimes/alias) | Admin | `/alias` |
 | [Kolaborasi](/docs/perintah/showtimes/kolaborasi) | Admin | `/kolaborasi` |
@@ -29,4 +29,5 @@ Semuanya juga bisa diatur lewat browser dengan [naoTimes WebUI](/docs/integrasi/
 
 :::tip Memilih judul
 Opsi `judul` memiliki autocomplete. Ketik sebagian judul atau aliasnya, lalu pilih dari daftar.
+Opsi `episode` juga, dan bisa dicari dengan nomor atau judul episodenya.
 :::

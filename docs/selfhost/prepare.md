@@ -4,60 +4,47 @@ title: Persiapan
 
 # Selfhost - {{ $frontmatter.title }}
 
-:::warning Outdated
-Dokumentasi ini tidak sepenuhnya up-to-date, mohon tunggu update selanjutnya.
+## Server
+
+- Server Linux. _Image_ Docker untuk Showtimes API hanya tersedia untuk x86-64, untuk ARM harus di-_build_ sendiri.
+- Untuk Showtimes API: Docker dan Docker Compose.
+- Untuk WebUI: [Node.js](https://nodejs.org) 24.15 ke atas, [pnpm](https://pnpm.io), dan domain dengan HTTPS.
+- Untuk Bot: [uv](https://docs.astral.sh/uv/), Redis, dan `libmagic`.
+
+WebUI dan API harus berada di domain yang sama, misalnya `panel.contoh.com` dan `api.contoh.com`. Jika tidak, login tidak akan tersimpan.
+
+## Aplikasi Discord
+
+Buat aplikasi di [Developer Portal](https://discord.com/developers/applications), lalu simpan:
+
+| Data | Lokasi | Dipakai oleh |
+| --- | --- | --- |
+| Client ID | OAuth2 | Bot dan API |
+| Client Secret | OAuth2 | API |
+| Token | Bot | Bot dan API |
+
+Untuk WebUI, tambahkan juga _redirect_ `https://panel.contoh.com/callback/discord` di laman OAuth2.
+
+Bot tidak membutuhkan **Privileged Gateway Intents**.
+
+:::danger
+Jangan bagikan Client Secret dan Token ke siapa pun.
 :::
 
-Agar naoTimes dapat jalan dengan baik dan benar, anda harus mengikuti langkah-langkah ini dengan benar juga.
+## Layanan lain
 
-## Discord Bot
+Semuanya opsional. Fitur yang datanya tidak diisi tidak bisa dipakai, sedangkan yang lain tetap jalan.
 
-Mari kita mulai dengan membuat bot terlebih dahulu di [Developer Portal](https://discord.com/developers/applications/).
+| Layanan | Untuk | Dipakai oleh |
+| --- | --- | --- |
+| [TMDB](https://www.themoviedb.org/settings/api) | Mencari film | API |
+| [VNDB](https://vndb.org/u/tokens) | Mencari novel visual | API |
+| [Lavalink](https://lavalink.dev/) | [Pemutar musik](/docs/perintah/musik/) | Bot |
+| [KBBI](https://kbbi.kemendikdasmen.go.id/) | Kamus | Bot |
+| [WolframAlpha](https://products.wolframalpha.com/api/) | `/alat wolfram` | Bot |
+| [Merriam-Webster](https://dictionaryapi.com/) | Kamus bahasa Inggris, pilih Collegiate Dictionary dan Thesaurus | Bot |
+| [OpenWeather](https://openweathermap.org/api) dan [OpenCage](https://opencagedata.com/api) | Cuaca | Bot |
 
-Anda dapat melakukan langkah ini: [Membuat akun Bot Baru](https://ndiscordpy.readthedocs.io/id/latest/discord.html)
+AniList tidak membutuhkan akun.
 
-## Database
-
-naoTimes menggunakan 2 database, in-memory database dan remote-database.
-
-In-memory yang kami gunakan adalah Redis, mohon setup itu terlebih dahulu: [Redis Quickstart](https://redis.io/topics/quickstart).<br />
-Lalu remote database yang kami gunakan adalah MongoDB, anda dapat self-host atau menggunakan [MongoDB Atlas](https://www.mongodb.com/atlas/database).
-
-Jika anda ingin host sendiri, maka ikuti langkah ini: [MongoDB Installation](https://docs.mongodb.com/manual/installation/).
-
-Simpan semua URL untuk nanti.
-
-## Pemutar musik
-
-Jika anda ingin menambah fitur pemutar musik, mohon setup Lavalink terlebih dahulu: [Lavalink](https://github.com/freyacodes/Lavalink#server-configuration).
-
-Jika anda ingin menambah fitur Spotify, anda harus membuat application dengan akun Spotify anda: [Spotify Dashboard](https://developer.spotify.com/dashboard/).<br />
-Simpan Client dan Secret Spotify anda untuk autentikasi nanti dengan Wavelink.
-
-DAN, jika anda ingin punya fitur playback langsung dari Spotify, anda harus setup Spotilava: [Spotilava](https://github.com/noaione/spotilava).<br />
-Spotilava adalah jembatan antara Lavalink dan Spotify nanti.
-
-:::danger Spotify
-Anda membutuhkan akun Premium jika ingin menggunakan fitur playback native Spotify (Spotilava)
-:::
-
-## Akun-akun lain
-
-naoTimes juga menggunakan berbagai fitur dari website berikut:
-- [VNDB](https://vndb.org/)
-- [KBBI](https://kbbi.kemdikbud.go.id/)
-- [FansubDB](https://db.silveryasha.web.id/)
-- [WolframAlpha](https://products.wolframalpha.com/api/)
-- [Merriam Webster](https://dictionaryapi.com/)
-- [Steam API](https://steamcommunity.com/dev)
-- [Genius](https://docs.genius.com/)
-- [OpenWeatherApi](https://openweathermap.org/api)
-- [OpenCage Geocoding API](https://opencagedata.com/api#quickstart)
-
-Untuk FansubDB, anda butuh akun dengan status Kontributor.<br />
-Untuk MerriamWebster, anda butuh dictionary dan thesaurus Collegiate.
-
-## naoTimes
-
-Saatnya kita setup naoTimes, mari kita kehalaman [Instalasi](/docs/selfhost/setup).
-
+Lanjut ke [Instalasi](/docs/selfhost/setup).

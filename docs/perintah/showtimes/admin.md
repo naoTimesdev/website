@@ -27,12 +27,16 @@ Jika anda sudah membuat server di WebUI tanpa Discord, hubungkan Discord anda da
 
 **Contoh**: `/tambahutang anilist_id:1 buat_role_otomatis:True tl:@N4O qc:@N4O`
 
+Jika filmnya berisi beberapa bagian, Bot akan bertanya apakah filmnya digarap per bagian atau dirilis sekaligus sebagai satu film.
+
+Manga, novel, novel visual, dan film dari TMDB ditambahkan lewat [naoTimes WebUI](/docs/integrasi/naotimesui#menambah-garapan).
+
 ## Delay
 
 | Perintah | Penjelasan |
 | --- | --- |
-| `/delay judul alasan` | Tambah alasan delay di episode yang sedang digarap |
-| `/hapusdelay judul` | Hapus alasan delay |
+| `/delay judul alasan [episode]` | Tambah alasan delay di episode yang sedang digarap, atau `episode` yang anda pilih |
+| `/hapusdelay judul [episode]` | Hapus alasan delay |
 
 Kedua perintah ini juga bisa dipakai oleh QC garapan tersebut.
 

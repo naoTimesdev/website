@@ -13,7 +13,7 @@ const members = [
     links: [
       { icon: 'github', link: 'https://github.com/noaione', ariaLabel: 'GitHub' },
       { icon: 'discord', link: 'https://discord.com/users/466469077444067372', ariaLabel: 'Discord: @noaione' },
-      { icon: 'email', link: 'mailto:noaione@n4o.xys', ariaLabel: 'Email' },
+      { icon: 'email', link: 'mailto:noaione@n4o.xyz', ariaLabel: 'Email' },
     ],
     sponsor: '/donasi',
     actionText: 'Donasi',

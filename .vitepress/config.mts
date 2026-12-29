@@ -69,11 +69,11 @@ function sidebarDocs(): DefaultTheme.SidebarItem[] {
           link: '/docs/selfhost/',
         },
         {
-          text: 'Preparasi',
+          text: 'Persiapan',
           link: '/docs/selfhost/prepare',
         },
         {
-          text: 'Setup Bot',
+          text: 'Instalasi',
           link: '/docs/selfhost/setup',
         }
       ]

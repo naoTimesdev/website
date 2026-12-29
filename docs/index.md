@@ -47,5 +47,9 @@ Sudah di set-up oleh N4O? Mari kita melihat berbagai macam perintah yang bisa di
 
 ## Source Code
 
-Bot ini open-sourced di GitHub! Cek repositorynya di sini: [naoTimesdev/naoTimes](https://github.com/naoTimesdev/naoTimes)<br />
+naoTimes open-sourced di GitHub! Cek repositorynya di sini:
+- Bot: [naoTimesdev/naoTimes](https://github.com/naoTimesdev/naoTimes)
+- Showtimes API: [naoTimesdev/showtimes-rs](https://github.com/naoTimesdev/showtimes-rs)
+- WebUI: [naoTimesdev/ui](https://github.com/naoTimesdev/ui)
+
 Dokumentasi juga terdapat di GitHub, bantu improvisasi di sini: [naoTimesdev/website](https://github.com/naoTimesdev/website)

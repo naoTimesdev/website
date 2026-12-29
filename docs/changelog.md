@@ -127,3 +127,7 @@ Di laman ini, saya akan menulis semua perubahan pada Bot naoTimes
 - [naoTimes WebUI](/docs/integrasi/naotimesui) baru.
 - [Kolaborasi](/docs/perintah/showtimes/kolaborasi) tanpa mengirim kode.
 - Tautan rilisan di `/rilis`.
+- [`/tugas`](/docs/perintah/showtimes/staff#melihat-tugas-anda) untuk melihat semua yang menunggu anda.
+- Pilih episode di `/beres`, `/gakjadi`, `/tagih`, `/rilis`, `/batalrilis`, `/delay`, dan `/hapusdelay`.
+- Film dengan beberapa bagian bisa digarap per bagian.
+- Staf pengganti untuk satu episode bisa menandai posisinya sendiri.

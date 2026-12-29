@@ -4,17 +4,27 @@ title: Introduksi
 
 # Selfhost - {{ $frontmatter.title }}
 
-:::warning Outdated
-Dokumentasi ini tidak sepenuhnya up-to-date, mohon tunggu update selanjutnya.
+Anda bisa menjalankan naoTimes di server anda sendiri. Untuk kebanyakan Fansub, cukup [undang Bot](/invite) dan pakai [naoTimes WebUI](/docs/integrasi/naotimesui) yang sudah kami sediakan.
+
+:::info
+Panduan ini untuk versi baru, setelah [migrasi Januari 2027](/blog/2026-12-28-migrasi).
 :::
 
-Dibagian ini, kami akan menjelaskan sedikit bagaimana anda dapat host sendiri bot naoTimes.
+## Bagian-bagiannya
 
-Walau kami tidak menyarankan anda untuk melakukannya, kami tetap ingin membuat bot naoTImes open-source.
+| Bagian | Gunanya | Membutuhkan |
+| --- | --- | --- |
+| [Showtimes API](https://github.com/naoTimesdev/showtimes-rs) | Menyimpan semua data Showtimes dan mengambil FansubRSS | PostgreSQL dan Valkey, sudah termasuk di Docker Compose |
+| [WebUI](https://github.com/naoTimesdev/ui) | Mengatur Showtimes lewat browser | Showtimes API |
+| [Bot](https://github.com/naoTimesdev/naoTimes) | Semua perintah di Discord | Redis |
 
-Mari kita mulai
+Pilih yang anda butuhkan saja:
+
+- **Bot tanpa Showtimes**: cukup Bot. Perintah Showtimes dan FansubRSS tidak akan tersedia.
+- **Showtimes lewat browser saja**: Showtimes API dan WebUI.
+- **Semuanya**: ketiganya.
 
 ## Direktori
 
-- [Persiapan](/docs/selfhost/prepare)
-- [Instalasi](/docs/selfhost/setup)
+1. [Persiapan](/docs/selfhost/prepare)
+2. [Instalasi](/docs/selfhost/setup)

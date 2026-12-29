@@ -45,21 +45,29 @@ Server juga bisa didaftarkan dari Discord dengan [`/daftar`](/docs/perintah/show
 
 ### Menambah garapan
 
-Cari judulnya, dan poster, episode, serta tanggal tayangnya diisi otomatis dari sumber berikut:
+Pilih "Tambah proyek", lalu cari judul Inggris, romaji, atau aslinya. Poster, episode, serta tanggal tayangnya diisi otomatis dari sumber berikut:
 
 | Sumber | Untuk |
 | --- | --- |
-| Anilist | Anime, manga, dan novel ringan |
+| AniList | Anime, manga, dan novel ringan |
 | TMDB | Film |
 | VNDB | Novel visual |
 
-Jika servernya terhubung ke Discord, role untuk garapan tersebut bisa sekalian dibuatkan.
+Sebelum ditambahkan, anda bisa sekalian:
+
+- Mengubah jumlah episode dan tanggalnya, jika data dari sumbernya kurang tepat.
+- Mengisi stafnya, atau menyalinnya dari proyek lain.
+- Membuat role Discord untuk garapan tersebut, jika servernya terhubung ke Discord.
+
+#### Film dengan beberapa bagian
+
+Untuk film yang berisi beberapa cerita, pilih cara merilisnya: "Sebagai satu film" atau "Dalam 3 bagian". Setiap bagian bisa diberi nama, serta punya posisi dan tombol rilisnya sendiri. Semua bagian langsung terlihat di daftar proyek dan bisa digarap bersamaan.
 
 ### Mencatat progres
 
 - Tekan sebuah posisi untuk menandainya selesai atau belum.
 - Pilih "Rilis" saat episodenya sudah rilis. Tautan rilisannya bisa ikut diisi.
-- Pilih "Ubah banyak" untuk mengubah beberapa episode sekaligus.
+- Pilih "Ubah banyak" untuk mengubah beberapa episode sekaligus. Pengumumannya tetap satu pesan.
 - Centang "Tanpa pengumuman" jika perubahannya tidak perlu diumumkan di Discord.
 
 Garapan yang belum selesai juga bisa menampilkan perkiraan kapan episode berikutnya rilis.
@@ -68,13 +76,39 @@ Garapan yang belum selesai juga bisa menampilkan perkiraan kapan episode berikut
 
 - Ubah judul, poster, dan alias.
 - Tambah, ubah, atau hapus episode, termasuk judul, tanggal tayang, dan alasan delay.
-- Ganti staf dengan mencari namanya di server Discord anda, tidak perlu ID.
+- Geser tanggal satu episode bersama semua episode setelahnya. Tanggal yang anda ubah sendiri tidak akan tertimpa saat diperbarui dari AniList, TMDB, atau VNDB.
+- Ganti staf dengan mencari namanya di server Discord anda, tidak perlu ID. Staf juga bisa disalin dari proyek lain.
+- Pilih pengganti untuk satu episode saja, di pengaturan episodenya.
 - Tambah posisi kustom, lengkap dengan terjemahan namanya.
 - Ubah status garapan menjadi "Berjalan", "Ditunda", atau "Diarsipkan". Garapan yang diarsipkan tidak bisa diubah sampai statusnya diganti lagi.
 
 ### Mencari garapan
 
 Saring daftar garapan dengan "Tugasku" untuk melihat yang menunggu anda, atau "Siap rilis" untuk yang semua posisinya sudah selesai.
+
+Tekan `Ctrl` + `K` (atau `⌘` + `K`) di laman mana pun untuk langsung membuka proyek, laman, atau server lain.
+
+## Tugas
+
+Laman **Tugas** mengumpulkan semua yang perlu dikerjakan, dari satu server atau semua server anda:
+
+| Pilihan | Isinya |
+| --- | --- |
+| Tugasku | Posisi anda yang belum selesai, bisa langsung ditandai dari sini |
+| Siap rilis | Episode yang semua posisinya sudah selesai |
+| Macet | Episode yang terlambat lebih dari 3 hari, tidak berubah selama 2 minggu, atau punya posisi tanpa staf. Hanya untuk Pengelola ke atas |
+
+Di Discord, gunakan [`/tugas`](/docs/perintah/showtimes/staff#melihat-tugas-anda).
+
+## Kalender
+
+Laman **Kalender** menampilkan jadwal rilis setiap minggu. Anda juga bisa membuka minggu di bulan atau tahun lain.
+
+Pilih "Aplikasi kalender" untuk membuat alamat yang bisa ditambahkan ke aplikasi kalender di ponsel atau komputer anda. Isinya rilisan dari semua server anda dan diperbarui otomatis.
+
+:::warning
+Siapa pun yang punya alamat ini bisa melihat kalender anda. Jika terlanjur tersebar, buat alamat baru dan alamat yang lama akan berhenti berfungsi.
+:::
 
 ## Anggota server
 
@@ -83,13 +117,17 @@ Tambahkan anggota dari pengaturan server, lalu pilih hak aksesnya:
 | Hak akses | Bisa apa |
 | --- | --- |
 | Pemilik | Semuanya, termasuk menghapus server dan menunjuk Admin. Hanya ada satu di setiap server |
-| Admin | Mengatur server, anggota, dan FansubRSS |
+| Admin | Mengatur server, anggota, dan FansubRSS, serta melihat [log server](#log-server) |
 | Pengelola | Menambah, mengubah, dan menghapus semua garapan, serta mengatur kolaborasi |
 | Pengelola proyek | Mengubah garapan yang dipilihkan untuknya |
 
 Setiap hak akses juga bisa melakukan semua yang ada di bawahnya.
 
 Staf tidak perlu menjadi anggota server. Mereka bisa menandai posisinya sendiri, dan QC juga bisa merilis episodenya.
+
+### Log server
+
+Admin bisa membuka laman **Log** untuk melihat siapa mengubah apa dan kapan di servernya, termasuk perubahan lewat Bot. Admin hanya bisa melihat log servernya sendiri.
 
 ## Kolaborasi
 
@@ -111,6 +149,8 @@ Salin "Kode sematan" dari pengaturan server untuk menampilkan progres garapan di
 ## Kunci API
 
 Buat kunci API di laman Akun untuk mengakses data Showtimes dari program anda sendiri. Pilih hanya izin yang dibutuhkan, dan langsung salin kuncinya karena hanya ditampilkan sekali.
+
+Cara memakainya, daftar izin, dan contohnya ada di [panduan API](https://github.com/naoTimesdev/showtimes-rs/blob/master/docs/api.md) (bahasa Inggris).
 
 :::warning
 Jangan bagikan kunci API anda. Jika terlanjur bocor, hapus kuncinya di laman Akun dan buat yang baru.

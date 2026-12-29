@@ -13,8 +13,14 @@ Dengan menggunakan link berikut [https://panel.naoti.me/embed](https://panel.nao
 Jika situ ada masalah dengan scroll/iframe butuh scrolling, mohon klik ini: [Atur Ukuran iFrame secara otomatis](#mengatur-ukuran-iframe)
 :::
 
+:::tip
+Kode ini juga bisa disalin langsung dari "Kode sematan" di pengaturan server [naoTimes WebUI](/docs/integrasi/naotimesui#status-di-website-anda).
+:::
+
 Cukup tambahkan `?id=SERVER_ID` dengan `SERVER_ID` diubah ke server ID Discord tersebut.<br />
 Contoh: https://panel.naoti.me/embed?id=472705451117641729
+
+Server yang tidak terhubung ke Discord bisa memakai "ID naoTimes" dari laman pengaturannya.
 
 Anda juga dapat mengkostumisasi aksen warna dengan menambahkan `&accent=WARNA` dan juga bahasa dengan `&lang=KODE`<br />
 Ada support untuk dark mode juga, cukup tambahkan `&dark=true`
