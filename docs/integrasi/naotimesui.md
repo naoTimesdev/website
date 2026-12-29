@@ -150,6 +150,17 @@ Salin "Kode sematan" dari pengaturan server untuk menampilkan progres garapan di
 
 Buat kunci API di laman Akun untuk mengakses data Showtimes dari program anda sendiri. Pilih hanya izin yang dibutuhkan, dan langsung salin kuncinya karena hanya ditampilkan sekali.
 
+Alamat API-nya adalah `https://api.naoti.me`. Contohnya, untuk melihat proyek anda dengan izin "Lihat proyek":
+
+```sh
+curl https://api.naoti.me/graphql \
+  -H "Authorization: Token KUNCI_API_ANDA" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "{ projects(perPage: 5) { nodes { id title } } }"}'
+```
+
+Kunci API hanya bisa dipakai dari program atau server anda, tidak langsung dari halaman website.
+
 Cara memakainya, daftar izin, dan contohnya ada di [panduan API](https://github.com/naoTimesdev/showtimes-rs/blob/master/docs/api.md) (bahasa Inggris).
 
 :::warning
